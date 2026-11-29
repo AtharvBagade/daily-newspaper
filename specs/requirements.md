@@ -117,7 +117,7 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 
 #### Acceptance Criteria
 
-1. The system SHALL show a badge for each source the story appeared on.
+1. The system SHALL show which sources the story appeared on.
 2. The system SHALL show each item's points or stars gained, and its comment count.
 3. The system SHALL link to the original source and to every discussion.
 
@@ -164,6 +164,7 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 1. The system SHALL publish each edition as a web page at a URL containing its date in `YYYY-MM-DD` form.
 2. The system SHALL show the latest edition at the site root.
 3. The system SHALL keep earlier editions available at their dated URLs.
+4. The system SHALL show at the top of each edition a one-line summary naming the interests that the edition's stories most often match.
 
 ### Requirement 14: Self-hosting and configuration
 
@@ -171,7 +172,7 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 
 #### Acceptance Criteria
 
-1. The system SHALL read all settings (schedule, timezone, settle window, sources, ranking limits, interest profile, model settings) from a single configuration file.
+1. The system SHALL read all settings (schedule, timezone, settle window, sources, ranking limits, interest profile, model settings, retries, theme) from a single configuration file.
 2. The system SHALL read secrets such as API keys only from environment variables.
 3. IF the configuration is invalid THEN the system SHALL refuse to start and report which setting is wrong.
 4. The system SHALL start with a single command on a machine with Docker installed.
@@ -207,3 +208,14 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 5. WHEN a run is retried automatically THEN the system SHALL reuse the items and story summaries already completed for that date instead of fetching or summarizing them again.
 6. The system SHALL NOT retry errors that cannot succeed on retry, such as invalid credentials or a missing resource.
 7. The system SHALL log every retry with its attempt number and the reason.
+
+### Requirement 18: Light and dark themes
+
+**User Story:** As a reader, I want the paper in light or dark colours, so that it is comfortable to read at any time of day.
+
+#### Acceptance Criteria
+
+1. The system SHALL let the reader set the default theme in the configuration to `system`, `light` or `dark`, defaulting to `system`.
+2. WHEN the theme is `system` THEN the edition SHALL follow the reader's operating-system colour preference.
+3. WHEN the theme is `light` or `dark` THEN the edition SHALL always use that theme, whatever the operating-system preference.
+4. Both themes SHALL meet WCAG 2.1 AA contrast for all text.

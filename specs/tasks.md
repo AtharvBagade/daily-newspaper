@@ -10,12 +10,12 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
   - _Requirements: 1.6, 1.7_
 
 - [ ] 2. Implement configuration loading
-  - Define the configuration model: ready time and timezone, lead time, settle window, per-source enable flag and minimum popularity, minimum relevance, maximum stories, interest profile, exclusions, the two model settings, and retry settings (attempts for source and model calls, run retry attempts and delay).
+  - Define the configuration model: ready time and timezone, lead time, settle window, per-source enable flag and minimum popularity, minimum relevance, maximum stories, interest profile, exclusions, the two model settings, and retry settings (attempts for source and model calls, run retry attempts and delay), and the default theme (`system`, `light` or `dark`, default `system`).
   - Read secrets only from environment variables.
   - Fail at startup with a message naming the invalid setting.
   - Add `config.example.yaml`.
   - Write tests for a valid config, a missing required field and an invalid value.
-  - _Requirements: 1.2, 2.3, 3.4, 3.5, 10.5, 10.6, 14.1, 14.2, 14.3, 15.2, 17.1, 17.2, 17.4_
+  - _Requirements: 1.2, 2.3, 3.4, 3.5, 10.5, 10.6, 14.1, 14.2, 14.3, 15.2, 17.1, 17.2, 17.4, 18.1_
 
 - [ ] 3. Create the storage layer
   - Create the `stories`, `items` and `editions` tables on startup if missing.
@@ -66,7 +66,7 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
 - [ ] 10. Implement the per-story summary pass
   - 10.1 Define the story card schema: title (at most 90 characters), summary, grounding, 3–6 tags, relevance 0–10 and relevance reason.
     - _Requirements: 5.4, 6.1, 7.1, 10.1, 10.2_
-  - 10.2 Write the prompt with the title, summary, tag and relevance rules, including exclusions scoring 0 and the discussion-only label.
+  - 10.2 Write the prompt with the title, summary, tag and relevance rules, including exclusions scoring 0 and the discussion-only label. Write the relevance reason as a margin note, as `design.md` describes.
     - _Requirements: 5.1, 5.2, 5.3, 6.2, 6.3, 10.3_
   - 10.3 Supply the existing tag vocabulary (most-used 200 tags) in the prompt so tags are reused.
     - _Requirements: 7.2, 7.3_
@@ -76,11 +76,14 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
     - _Requirements: 17.5_
 
 - [ ] 11. Render the edition
+  - Build the templates to `design.md`: colour tokens as CSS custom properties, Sentient and IBM Plex Sans, the header, story tiers by relevance, margin notes, tier C cards and footer.
   - Generate a static page per edition at `/YYYY-MM-DD/` and point the site root at the latest edition.
-  - Each story shows the rewritten title, original title, summary, discussion-only label when applicable, tags, image when present, relevance reason, source badges, points or stars gained, comment counts and all links.
-  - Show the source-failure note when present.
-  - Render one ranked list with no sections.
-  - _Requirements: 5.5, 8.3, 9.1, 9.2, 9.3, 10.2, 10.8, 12.2, 13.1, 13.2, 13.3_
+  - Each story shows the rewritten title, original title, summary, discussion-only note when applicable, tags, image when present, relevance score and reason, source line, stars gained, comment counts and all links.
+  - Generate the header's editor line in code from the interests the published stories match most often.
+  - Show the source-failure notice when present.
+  - Render one ranked list with no section headings.
+  - Apply the configured theme: write `data-theme` on `<html>` for `light` or `dark`, omit it for `system`, and switch tokens with `prefers-color-scheme`.
+  - _Requirements: 5.5, 8.3, 9.1, 9.2, 9.3, 10.2, 10.8, 12.2, 13.1, 13.2, 13.3, 13.4, 18.1, 18.2, 18.3, 18.4_
 
 - [ ] 12. Checkpoint: end-to-end with Hacker News only
   - Run `newspaper run --date` against recorded HN data and stubbed model output and check the generated page by hand.
