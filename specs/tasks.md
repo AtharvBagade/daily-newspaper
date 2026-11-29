@@ -1,0 +1,117 @@
+# Implementation Plan
+
+> Drafted before `design.md`. It assumes the decisions made so far: Python 3.12 with `uv`, each source as an MCP server that the orchestrator calls from code, SQLite storage, and two LLM passes (per-story summary, then an editor). Revise this plan once `design.md` is settled.
+
+Work top to bottom. A task is done when its tests pass. Tests never call live APIs or live models; use recorded responses and stubbed model output.
+
+- [ ] 1. Set up the project skeleton
+  - Create the `uv` project, package layout and a test runner.
+  - Add a CLI entry point `newspaper run --date YYYY-MM-DD` that runs the pipeline for one date and replaces any existing edition for that date.
+  - _Requirements: 1.3, 1.4_
+
+- [ ] 2. Implement configuration loading
+  - Define the configuration model: schedule time and timezone, settle window, per-source enable flag and minimum popularity, minimum relevance, maximum stories, interest profile, exclusions, and the two model settings.
+  - Read secrets only from environment variables.
+  - Fail at startup with a message naming the invalid setting.
+  - Add `config.example.yaml`.
+  - Write tests for a valid config, a missing required field and an invalid value.
+  - _Requirements: 2.2, 3.4, 3.5, 10.5, 10.6, 14.1, 14.2, 14.3, 15.2_
+
+- [ ] 3. Create the storage layer
+  - Create the `stories`, `items` and `editions` tables on startup if missing.
+  - Add functions to insert items idempotently, attach items to stories, mark stories as published in an edition, and record edition status and notes.
+  - Write tests showing that re-running the same date does not duplicate rows.
+  - _Requirements: 1.4, 4.1, 11.1_
+
+- [ ] 4. Define the source contract
+  - Define the shared `Item` model and the `list_items(since, until, min_score, limit)` tool contract every source server must expose.
+  - Write a reusable contract test any source server can run against itself.
+  - _Requirements: 16.1_
+
+- [ ] 5. Build the Hacker News source server
+  - 5.1 Implement `list_items` using the Algolia HN Search API, returning only items inside the window and above the minimum score.
+    - _Requirements: 2.1, 3.1, 3.2, 3.5_
+  - 5.2 Implement `get_comments` using the HN Firebase API, capped in size.
+    - _Requirements: 3.2, 6.3_
+  - 5.3 Pass the contract test from task 4 using recorded API responses.
+    - _Requirements: 16.1_
+
+- [ ] 6. Implement the fetch step in the orchestrator
+  - Launch each enabled source server from configuration and call `list_items` with the coverage window.
+  - Store returned items.
+  - When a server fails, record it in the edition notes and continue with the others; when all fail, stop and log without publishing.
+  - Write tests with one failing stub server and with all servers failing.
+  - _Requirements: 2.1, 3.4, 12.1, 12.2, 12.3, 16.1_
+
+- [ ] 7. Implement link canonicalization and grouping
+  - Canonicalize URLs: lowercase host, strip `www.`, tracking parameters, trailing slash and fragment; reduce GitHub URLs to `github.com/<owner>/<repo>`.
+  - Group items with the same canonical URL into one story; items without a link become their own story.
+  - Write table-driven tests for canonicalization and grouping.
+  - _Requirements: 4.1, 4.2, 4.3, 4.4_
+
+- [ ] 8. Implement the filter step
+  - Drop items below their source's minimum popularity.
+  - Drop stories already published in an earlier edition.
+  - _Requirements: 3.5, 11.1_
+
+- [ ] 9. Implement the enrich step
+  - Fetch article text for linked stories and the top comments for each discussion, both truncated.
+  - Read the article's preview image if it declares one; never generate images.
+  - Mark stories whose article could not be fetched.
+  - _Requirements: 6.3, 8.1, 8.3, 8.4_
+
+- [ ] 10. Implement the per-story summary pass
+  - 10.1 Define the story card schema: title (at most 90 characters), summary, grounding, 3–6 tags, relevance 0–10 and relevance reason.
+    - _Requirements: 5.4, 6.1, 7.1, 10.1, 10.2_
+  - 10.2 Write the prompt with the title, summary, tag and relevance rules, including exclusions scoring 0 and the discussion-only label.
+    - _Requirements: 5.1, 5.2, 5.3, 6.2, 6.3, 10.3_
+  - 10.3 Supply the existing tag vocabulary (most-used 200 tags) in the prompt so tags are reused.
+    - _Requirements: 7.2, 7.3_
+  - 10.4 Call the model through an OpenAI-compatible client; validate output, retry once with the validation error, then skip the story and log it.
+    - _Requirements: 12.4, 15.1_
+
+- [ ] 11. Render the edition
+  - Generate a static page per edition at `/YYYY-MM-DD/` and point the site root at the latest edition.
+  - Each story shows the rewritten title, original title, summary, discussion-only label when applicable, tags, image when present, relevance reason, source badges, points or stars gained, comment counts and all links.
+  - Show the source-failure note when present.
+  - Render one ranked list with no sections.
+  - _Requirements: 5.5, 8.3, 9.1, 9.2, 9.3, 10.2, 10.8, 12.2, 13.1, 13.2, 13.3_
+
+- [ ] 12. Checkpoint: end-to-end with Hacker News only
+  - Run `newspaper run --date` against recorded HN data and stubbed model output and check the generated page by hand.
+
+- [ ] 13. Build the GitHub source server
+  - 13.1 Implement `list_items` with the GitHub Search API for repositories created or pushed in the window.
+    - _Requirements: 3.1, 3.2_
+  - 13.2 Store daily star snapshots and set the item score to stars gained in the last 24 hours; on the first run, use stars divided by repository age in days.
+    - _Requirements: 3.3_
+  - 13.3 Return the repository's social preview image, and implement `get_readme` capped in size.
+    - _Requirements: 6.2, 8.2_
+  - 13.4 Pass the contract test from task 4.
+    - _Requirements: 16.1_
+
+- [ ] 14. Build the Lobsters source server
+  - Implement `list_items` from the hottest and newest JSON endpoints, filtering by creation time, and `get_comments` from the story JSON.
+  - Pass the contract test from task 4.
+  - Write a test where the same link appears on HN and Lobsters and renders as one story with both discussion links.
+  - _Requirements: 3.1, 3.2, 4.1, 4.3, 16.1_
+
+- [ ] 15. Implement ranking and the editor pass
+  - Drop stories below the minimum relevance and cap at the maximum story count, without padding.
+  - Order by relevance with popularity as the tie-breaker.
+  - Give the editor model the surviving cards and the sources' drill-down tools, with a cap on tool calls; it may reorder and revise cards but must not add stories.
+  - Write tests that an excluded story never appears and that an unknown story id from the editor is rejected.
+  - _Requirements: 10.3, 10.4, 10.5, 10.6, 10.7, 15.1, 15.2_
+
+- [ ] 16. Add scheduling
+  - Run a long-lived process that triggers a run daily at the configured time in the configured timezone, picking up a changed time from the next run.
+  - _Requirements: 1.1, 1.2_
+
+- [ ] 17. Package for self-hosting
+  - Add a Dockerfile and a Compose file with the newspaper service and a static file server sharing the output volume.
+  - Write a README covering configuration, environment variables, starting with one command, and reaching a local model on the host.
+  - _Requirements: 14.4, 14.5_
+
+- [ ] 18. Checkpoint: fresh-clone test
+  - From a fresh clone, follow only the README, set the schedule two minutes ahead, and confirm an edition appears in the browser without manual action.
+  - _Requirements: 1.1, 14.4, 14.5_
