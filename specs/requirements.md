@@ -23,14 +23,17 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 
 ### Requirement 1: Scheduled generation
 
-**User Story:** As a reader, I want an edition generated every day at a time I choose, so that it is ready when I sit down to read.
+**User Story:** As a reader, I want each day's edition ready at a time I choose, so that it is waiting when I sit down to read.
 
 #### Acceptance Criteria
 
-1. WHEN the configured time arrives in the configured timezone THEN the system SHALL generate that day's edition without manual action.
-2. WHEN the reader changes the configured time THEN the system SHALL use the new time from the next run onward.
-3. WHEN an operator requests a run for a specific date THEN the system SHALL generate the edition for that date on demand.
-4. IF an edition already exists for a date and a run for that date is requested THEN the system SHALL replace the existing edition.
+1. The system SHALL treat the configured time, in the configured timezone, as the time by which the day's edition must be published (the ready time).
+2. The system SHALL start generating each edition a configurable lead time before the ready time, defaulting to 20 minutes, without manual action.
+3. WHEN the reader changes the ready time or the lead time THEN the system SHALL use the new values from the next run onward.
+4. IF a run has not finished by the ready time THEN the system SHALL keep showing the previous edition, publish the new edition as soon as the run finishes, and log how late it was.
+5. The system SHALL log each run's start time, finish time and duration, so the reader can tell whether the lead time is long enough.
+6. WHEN an operator requests a run for a specific date THEN the system SHALL generate the edition for that date on demand.
+7. IF an edition already exists for a date and an operator requests a run for that date THEN the system SHALL replace the existing edition.
 
 ### Requirement 2: Coverage window
 
@@ -38,8 +41,9 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 
 #### Acceptance Criteria
 
-1. WHEN an edition is generated at time T THEN the system SHALL consider only items created in the 24 hours ending at T minus the settle window.
-2. The system SHALL make the settle window configurable in hours, defaulting to 24.
+1. For an edition with ready time T, the system SHALL consider only items created in the 24 hours ending at T minus the settle window.
+2. The system SHALL compute the window from the ready time, not from when the run starts, so that early starts and retries cover the same items.
+3. The system SHALL make the settle window configurable in hours, defaulting to 24.
 
 ### Requirement 3: Sources
 
@@ -189,3 +193,17 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 #### Acceptance Criteria
 
 1. WHEN a developer adds a source that meets the published source contract and registers it in the configuration THEN the system SHALL include its items in the next edition with no other code changes.
+
+### Requirement 17: Retries
+
+**User Story:** As a reader, I want temporary failures retried automatically, so that a brief network or model hiccup does not cost me stories or the whole edition.
+
+#### Acceptance Criteria
+
+1. IF a request to a source fails with a temporary error (network error, timeout, rate limit or server error) THEN the system SHALL retry it with exponential backoff, up to a configurable number of attempts defaulting to 3, before treating the source as failed.
+2. IF a model call fails with a temporary error THEN the system SHALL retry it with exponential backoff, up to a configurable number of attempts defaulting to 3.
+3. IF a model returns output that does not match the expected format THEN the system SHALL retry once with the validation error included, then treat the story as failed.
+4. IF a run fails before publishing THEN the system SHALL retry the whole run after a configurable delay, up to a configurable number of attempts defaulting to 2.
+5. WHEN a run is retried automatically THEN the system SHALL reuse the items and story summaries already completed for that date instead of fetching or summarizing them again.
+6. The system SHALL NOT retry errors that cannot succeed on retry, such as invalid credentials or a missing resource.
+7. The system SHALL log every retry with its attempt number and the reason.

@@ -7,21 +7,22 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
 - [ ] 1. Set up the project skeleton
   - Create the `uv` project, package layout and a test runner.
   - Add a CLI entry point `newspaper run --date YYYY-MM-DD` that runs the pipeline for one date and replaces any existing edition for that date.
-  - _Requirements: 1.3, 1.4_
+  - _Requirements: 1.6, 1.7_
 
 - [ ] 2. Implement configuration loading
-  - Define the configuration model: schedule time and timezone, settle window, per-source enable flag and minimum popularity, minimum relevance, maximum stories, interest profile, exclusions, and the two model settings.
+  - Define the configuration model: ready time and timezone, lead time, settle window, per-source enable flag and minimum popularity, minimum relevance, maximum stories, interest profile, exclusions, the two model settings, and retry settings (attempts for source and model calls, run retry attempts and delay).
   - Read secrets only from environment variables.
   - Fail at startup with a message naming the invalid setting.
   - Add `config.example.yaml`.
   - Write tests for a valid config, a missing required field and an invalid value.
-  - _Requirements: 2.2, 3.4, 3.5, 10.5, 10.6, 14.1, 14.2, 14.3, 15.2_
+  - _Requirements: 1.2, 2.3, 3.4, 3.5, 10.5, 10.6, 14.1, 14.2, 14.3, 15.2, 17.1, 17.2, 17.4_
 
 - [ ] 3. Create the storage layer
   - Create the `stories`, `items` and `editions` tables on startup if missing.
   - Add functions to insert items idempotently, attach items to stories, mark stories as published in an edition, and record edition status and notes.
+  - Add a lookup for items and story summaries already completed for a date, so a retried run can skip them.
   - Write tests showing that re-running the same date does not duplicate rows.
-  - _Requirements: 1.4, 4.1, 11.1_
+  - _Requirements: 1.7, 4.1, 11.1, 17.5_
 
 - [ ] 4. Define the source contract
   - Define the shared `Item` model and the `list_items(since, until, min_score, limit)` tool contract every source server must expose.
@@ -37,11 +38,13 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
     - _Requirements: 16.1_
 
 - [ ] 6. Implement the fetch step in the orchestrator
+  - Compute the coverage window from the edition's ready time, not the current time.
   - Launch each enabled source server from configuration and call `list_items` with the coverage window.
+  - Retry temporary failures with exponential backoff up to the configured attempts; do not retry permanent errors such as invalid credentials; log each retry.
   - Store returned items.
   - When a server fails, record it in the edition notes and continue with the others; when all fail, stop and log without publishing.
-  - Write tests with one failing stub server and with all servers failing.
-  - _Requirements: 2.1, 3.4, 12.1, 12.2, 12.3, 16.1_
+  - Write tests with one failing stub server, a server that fails once then succeeds, and all servers failing.
+  - _Requirements: 2.1, 2.2, 3.4, 12.1, 12.2, 12.3, 16.1, 17.1, 17.6, 17.7_
 
 - [ ] 7. Implement link canonicalization and grouping
   - Canonicalize URLs: lowercase host, strip `www.`, tracking parameters, trailing slash and fragment; reduce GitHub URLs to `github.com/<owner>/<repo>`.
@@ -67,8 +70,10 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
     - _Requirements: 5.1, 5.2, 5.3, 6.2, 6.3, 10.3_
   - 10.3 Supply the existing tag vocabulary (most-used 200 tags) in the prompt so tags are reused.
     - _Requirements: 7.2, 7.3_
-  - 10.4 Call the model through an OpenAI-compatible client; validate output, retry once with the validation error, then skip the story and log it.
-    - _Requirements: 12.4, 15.1_
+  - 10.4 Call the model through an OpenAI-compatible client. Retry temporary errors with exponential backoff; on invalid output, retry once with the validation error, then skip the story and log it.
+    - _Requirements: 12.4, 15.1, 17.2, 17.3, 17.6, 17.7_
+  - 10.5 Skip stories that already have a summary for this date, so a retried run does not redo them.
+    - _Requirements: 17.5_
 
 - [ ] 11. Render the edition
   - Generate a static page per edition at `/YYYY-MM-DD/` and point the site root at the latest edition.
@@ -103,9 +108,11 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
   - Write tests that an excluded story never appears and that an unknown story id from the editor is rejected.
   - _Requirements: 10.3, 10.4, 10.5, 10.6, 10.7, 15.1, 15.2_
 
-- [ ] 16. Add scheduling
-  - Run a long-lived process that triggers a run daily at the configured time in the configured timezone, picking up a changed time from the next run.
-  - _Requirements: 1.1, 1.2_
+- [ ] 16. Add scheduling and run retries
+  - Run a long-lived process that starts each day's run at the ready time minus the lead time, in the configured timezone, picking up changed values from the next run.
+  - Log each run's start, finish and duration; if it finishes after the ready time, publish then and log how late it was. Until then the root keeps showing the previous edition.
+  - If a run fails before publishing, retry it after the configured delay up to the configured attempts, reusing completed work, and log each retry.
+  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 17.4, 17.5, 17.7_
 
 - [ ] 17. Package for self-hosting
   - Add a Dockerfile and a Compose file with the newspaper service and a static file server sharing the output volume.
@@ -113,5 +120,5 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
   - _Requirements: 14.4, 14.5_
 
 - [ ] 18. Checkpoint: fresh-clone test
-  - From a fresh clone, follow only the README, set the schedule two minutes ahead, and confirm an edition appears in the browser without manual action.
-  - _Requirements: 1.1, 14.4, 14.5_
+  - From a fresh clone, follow only the README, set the lead time to 1 minute and the ready time 3 minutes ahead, and confirm the edition is in the browser by the ready time without manual action.
+  - _Requirements: 1.1, 1.2, 14.4, 14.5_
