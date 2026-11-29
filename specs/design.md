@@ -198,7 +198,7 @@ Order of elements:
    - GitHub: `On GitHub, {N} new stars today`.
 2. Headline: the rewritten title, linked to the source. Link colour is `--ink`, no underline.
 3. `Posted as "{original title}"` (Requirement 5.5).
-4. Discussion-only note, when applicable (Requirement 6.3): "The article couldn't be fetched, so this summary comes from the comments." in `--warning-text`, 13px, 500.
+4. Discussion-only note, shown when the story's grounding is `discussion_only` (Requirement 6.3): "The article couldn't be fetched, so this summary comes from the comments." in `--warning-text`, 13px, 500. Grounding is set by the enrich step from what was actually fetched, never by the model, so the note cannot be dropped by a model mistake.
 5. Image, when available (Requirement 8): `aspect-ratio: 1200 / 630`, `object-fit: cover`, 10px radius, descriptive `alt` text. No placeholder when absent.
 6. Summary.
 7. Tags: 12px Plex on `--surface`, 6px radius, padding `3px 9px`, gap 6px.

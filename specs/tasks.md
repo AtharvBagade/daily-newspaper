@@ -9,7 +9,10 @@ The renderer comes first, built against fixture data, so the page can be seen an
 - [ ] 1. Build the renderer against fixture data
   - 1.1 Create the `uv` project, package layout and a test runner.
     - _Requirements: 14.5_
-  - 1.2 Define the models the renderer consumes: the story card (title of at most 90 characters, original title, summary, grounding, 3–6 tags, relevance 0–10 and relevance reason, image URL, source line data, links with comment and point counts) and the edition (date, ready time, editor-line inputs, ranked stories, source-failure notes, theme). These are the same models the summary pass and editor will produce later.
+  - 1.2 Define the models the renderer consumes:
+    - The story card, in two parts. The LLM-written part: title of at most 90 characters, summary, 3–6 tags, relevance 0–10 and relevance reason. The code-set part: original title, grounding (`article`, `readme` or `discussion_only`: which text the summary was written from), image URL, source line data, and links with comment and point counts.
+    - The edition: date, ready time, editor-line inputs, ranked stories, source-failure notes and theme.
+    - These are the models the pipeline fills later; keep the LLM-written part as its own model so it can serve as the summary pass's output schema.
     - _Requirements: 5.4, 6.1, 7.1, 10.1, 10.2_
   - 1.3 Write a fixture edition as JSON covering every case in `design.md`: all three relevance tiers, a story on two sources, a GitHub repository, stories with and without images, a discussion-only summary and a source failure.
     - _Requirements: 4.3, 6.3, 8.3, 12.2_
@@ -72,11 +75,12 @@ The renderer comes first, built against fixture data, so the page can be seen an
 - [ ] 9. Implement the enrich step
   - Fetch article text for linked stories and the top comments for each discussion, both truncated.
   - Read the article's preview image if it declares one; never generate images.
-  - Mark stories whose article could not be fetched.
+  - Set each story's grounding from what was actually fetched: `article` when the article text was extracted, `readme` for a GitHub repository whose README was fetched, otherwise `discussion_only`. Grounding is set here by code and never by the model.
+  - Write tests for each grounding value, including an article that fails to fetch.
   - _Requirements: 6.3, 8.1, 8.3, 8.4_
 
 - [ ] 10. Implement the per-story summary pass
-  - 10.1 Use the story card model from task 1.2 as the model's output schema.
+  - 10.1 Use the LLM-written part of the story card from task 1.2 as the model's output schema. Grounding is not in it; the prompt states which text the summary is based on so the model can phrase it accordingly.
     - _Requirements: 5.4, 6.1, 7.1, 10.1, 10.2_
   - 10.2 Write the prompt with the title, summary, tag and relevance rules, including exclusions scoring 0 and the discussion-only label. Write the relevance reason as a margin note, as `design.md` describes.
     - _Requirements: 5.1, 5.2, 5.3, 6.2, 6.3, 10.3_
