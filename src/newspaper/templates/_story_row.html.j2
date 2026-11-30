@@ -1,0 +1,13 @@
+{% import "_story.html.j2" as parts %}
+<li class="story-row tier-{{ tier }}" value="{{ rank }}">
+  <aside class="margin">
+    <p class="score"><span class="score-numeral">{{ story.content.relevance }}</span><span class="score-out-of"> / 10</span></p>
+    <p class="margin-note">{{ story.content.relevance_reason }}</p>
+  </aside>
+  <article class="main">
+    {{ parts.heading(story, rank) }}
+    {{ parts.image(story) }}
+    <p class="summary">{{ story.content.summary }}</p>
+    {{ parts.details(story) }}
+  </article>
+</li>
