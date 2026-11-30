@@ -150,9 +150,9 @@ Every story is placed in a tier by its relevance score. Stories keep their rank 
 | --- | --- | --- | --- | --- |
 | A | 9–10 | Margin note column + main column | 88px numeral in margin | Full width of main column |
 | B | 7–8 | Margin note column + main column | 56px numeral in margin | Up to 420px wide |
-| C | 5–6 | Grid card, `repeat(auto-fit, minmax(280px, 1fr))`, gap 40px 48px | Inline: "6 / 10." before the note, `--accent-text` | Full card width, above the source line |
+| C | min_relevance–6 | Grid card, `repeat(auto-fit, minmax(280px, 1fr))`, gap 40px 48px | Inline: "6 / 10." before the note, `--accent-text` | Full card width, above the source line |
 
-The rank 1 story uses the lead headline size regardless of tier. Stories scoring under the configured minimum relevance are not shown (Requirement 10.5).
+The rank 1 story uses the lead headline size regardless of tier. Stories scoring under the configured minimum relevance are not shown (Requirement 10.5). Every published story scoring below 7 is tier C, so lowering the minimum below 5 widens tier C rather than adding a tier.
 
 ### Story row (tiers A and B)
 
@@ -174,14 +174,15 @@ The rank 1 story uses the lead headline size regardless of tier. Stories scoring
 - Top row: paper name (Plex 14px, 600, `--ink`) on the left, "Yesterday's paper" link on the right. The link is omitted on the first edition.
 - Date as the page's `h1`, formatted `{Weekday},` newline `{D Month}`.
 - Editor line, generated in code (not by the LLM):
-  - `Today leans toward {A} and {B}.` where A and B are the interests matched most often by the published stories. With one dominant interest: `Today leans toward {A}.`
-  - Followed by: `{N} stories from {M} posts on {sources}, ready at {ready time}.` Numbers under 10 are written as words.
+  - `Today leans toward {A} and {B}.` where A and B are the interests matched most often by the published stories, counted from each story's matched interests (once per story). Name only A (`Today leans toward {A}.`) when there is no B or B's count is less than half of A's. Ties go to the interest with the higher profile weight, then to the one listed first in the profile. If no story matched an interest, omit this sentence.
+  - Followed by: `{N} stories from {M} posts on {sources}, ready at {ready time}.` N is the number of published stories. M is every item collected in the coverage window from the sources that responded, before filtering. Sources are the ones that responded. The ready time is in 12-hour form, e.g. `7:00 am`. Numbers under 10 are written as words.
 
 ### Source-failure notice
 
 - Shown only when a source failed (Requirement 12.2). `role="status"`.
 - 2px `--accent` border, 10px radius, `--notice-bg` background, Plex 15px.
-- Copy: `{Source} didn't respond after {N} attempts, so today's paper uses {remaining sources} only.`
+- Copy: `{Sources} {was|were} unavailable today, so this paper uses {remaining sources} only.` Failed sources are joined with "and" ("GitHub and Lobsters were unavailable today…").
+- The notice never explains why a source failed. The kind of failure, the attempts and the reason are logged to stdout.
 
 ### Margin note (tiers A and B)
 
@@ -196,6 +197,7 @@ Order of elements:
 1. Source line (`--muted`):
    - Discussion sources: `On Hacker News`, `On Hacker News and Lobsters`.
    - GitHub: `On GitHub, {N} new stars today`.
+   - A GitHub repository also posted on a discussion source: `On GitHub, {N} new stars today, and on Hacker News`.
 2. Headline: the rewritten title, linked to the source. Link colour is `--ink`, no underline.
 3. `Posted as "{original title}"` (Requirement 5.5).
 4. Discussion-only note, shown when the story's grounding is `discussion_only` (Requirement 6.3): "The article couldn't be fetched, so this summary comes from the comments." in `--warning-text`, 13px, 500. Grounding is set by the enrich step from what was actually fetched, never by the model, so the note cannot be dropped by a model mistake.
@@ -203,8 +205,8 @@ Order of elements:
 6. Summary.
 7. Tags: 12px Plex on `--surface`, 6px radius, padding `3px 9px`, gap 6px.
 8. Links row, gap `6px 22px`:
-   - Source link: `Read the post`, `Read the paper`, `Read the postmortem` or `View the repository`, by source type; `Open the original link` when the article couldn't be fetched.
-   - One per discussion: `{comments} comments and {points} points on {Source}`, e.g. "184 comments and 612 points on Hacker News" (Requirement 9.2). The mock-ups show comments only; points are required.
+   - Source link: the story card's `source_link_label`, written by the summary pass to fit what the link is (e.g. `Read the post`, `Read the paper`, `Read the postmortem`, `View the repository`). It starts with a verb and is at most 40 characters. When the grounding is `discussion_only` the renderer replaces it with `Open the original link`.
+   - One per discussion (GitHub items have none): `{comments} comments and {points} points on {Source}`, e.g. "184 comments and 612 points on Hacker News" (Requirement 9.2). The mock-ups show comments only; points are required.
 
 ### Tier C card
 

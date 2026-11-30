@@ -96,7 +96,7 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 
 #### Acceptance Criteria
 
-1. The system SHALL give each story 3 to 6 tags in lowercase kebab-case.
+1. The system SHALL give each story 3 to 6 tags, each written as lowercase words joined by hyphens (e.g. `llm-inference`). Words may contain `+`, `#` and `.` where they are part of a name (e.g. `c++`, `c#`, `.net`, `node.js`).
 2. WHEN an existing tag fits a story THEN the system SHALL reuse it rather than create a variant.
 3. The system SHALL create a new tag only when no existing tag fits.
 

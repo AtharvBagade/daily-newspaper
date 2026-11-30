@@ -1,0 +1,1351 @@
+# serializer version: 1
+# name: test_snapshot[dated-dark]
+  '''
+  <!doctype html>
+  <html lang="en" data-theme="dark">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Newspaper, Monday, 30 November</title>
+  <link rel="stylesheet" href="../static/css/edition.css">
+  </head>
+  <body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="paper-name">Daily Newspaper</span>
+        <a href="../2026-11-29/">Yesterday's paper</a>
+      </div>
+      <h1 class="date">Monday,<br>30 November</h1>
+      <p class="editor-line">Today leans toward Go and systems programming. Eight stories from 412 posts on Hacker News and GitHub, ready at 7:00 am.</p>
+    </header>
+  
+    <main>
+      <p class="notice" role="status">Lobsters was unavailable today, so this paper uses Hacker News and GitHub only.</p>
+  
+      <ol class="stories">
+  <li class="story-row tier-a" value="1">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">10</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals, and this walks through KV-cache memory one step at a time.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News and Lobsters</p>
+  <h2 class="headline headline-lead"><a href="https://example.com/blog/kv-cache-memory">A step-by-step walkthrough of KV-cache memory use in a 7B transformer</a></h2>
+  <p class="posted-as">Posted as &ldquo;Where does all the memory go? KV caches, explained&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/kvcache/1200/630" alt="Diagram of key and value tensors stacked per layer" loading="lazy">
+  
+      <p class="summary">The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows that the cache passes the weights in size at 32k tokens. It compares paged allocation with contiguous buffers and measures a 2.4x throughput gain from paging on a single GPU.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>transformers</li>
+    <li>gpu-memory</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/blog/kv-cache-memory">Read the post</a>
+    <a href="https://news.ycombinator.com/item?id=41000001">184 comments and 612 points on Hacker News</a>
+    <a href="https://lobste.rs/s/abc123">23 comments and 87 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-a" value="2">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">9</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow Go, and this is a new cache library with a carefully measured lock-free read path.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1,240 new stars today, and on Hacker News</p>
+  <h2 class="headline"><a href="https://github.com/example/gocache">Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup</a></h2>
+  <p class="posted-as">Posted as &ldquo;Show HN: Gocache – a lock-free LRU for Go&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gocache/1200/630" alt="Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup" loading="lazy">
+  
+      <p class="summary">Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and its generics-based API.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>caching</li>
+    <li>concurrency</li>
+    <li>open-source</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gocache">View the repository</a>
+    <a href="https://news.ycombinator.com/item?id=41000002">96 comments and 318 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="3">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">8</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals; this is a decoding trick that changes the cost of every token.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.org/papers/draft-verify.pdf">Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model</a></h2>
+  <p class="posted-as">Posted as &ldquo;Draft-and-verify decoding at scale&rdquo;</p>
+  <p class="discussion-only">The article couldn't be fetched, so this summary comes from the comments.</p>
+  
+      
+      <p class="summary">Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often the draft is accepted, which the authors put at 71% on code.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>speculative-decoding</li>
+    <li>research</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.org/papers/draft-verify.pdf">Open the original link</a>
+    <a href="https://news.ycombinator.com/item?id=41000003">1 comment and 241 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="4">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">7</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow developer tools and Go; this cuts the edit-test loop for large modules.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1 new star today</p>
+  <h2 class="headline"><a href="https://github.com/example/gotestwatch">Gotestwatch reruns only the Go tests affected by each saved file</a></h2>
+  <p class="posted-as">Posted as &ldquo;example/gotestwatch&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gotestwatch/1200/630" alt="Preview image for Gotestwatch reruns only the Go tests affected by each saved file" loading="lazy">
+  
+      <p class="summary">Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>testing</li>
+    <li>developer-tools</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gotestwatch">View the repository</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="5">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.net/io-uring-free-lunch">Two engineers benchmark io_uring against epoll and reach opposite conclusions</a></h2>
+  <p class="posted-as">Posted as &ldquo;io_uring is not a free lunch&rdquo;</p>
+  
+      <p class="summary">A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Systems programming, two opposite answers to one question.</p>
+      <ul class="tags">
+    <li>linux</li>
+    <li>io-uring</li>
+    <li>networking</li>
+    <li>benchmarks</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.net/io-uring-free-lunch">Read the post</a>
+    <a href="https://lobste.rs/s/def456">31 comments and 54 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="6">
+    <article>
+      <img class="story-image" src="https://picsum.photos/seed/walfile/1200/630" alt="Graph of disk usage climbing over six hours" loading="lazy">
+  
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.com/postmortems/wal-growth">A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service</a></h2>
+  <p class="posted-as">Posted as &ldquo;The day our database ate the disk&rdquo;</p>
+  
+      <p class="summary">The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Databases and Go, and a failure mode worth knowing before it bites.</p>
+      <ul class="tags">
+    <li>sqlite</li>
+    <li>go</li>
+    <li>postmortem</li>
+    <li>databases</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/postmortems/wal-growth">Read the postmortem</a>
+    <a href="https://news.ycombinator.com/item?id=41000004">72 comments and 156 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="7">
+    <article>
+      
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.dev/doc/go1.26">Go 1.26 draft notes add iterator helpers to the slices and maps packages</a></h2>
+  <p class="posted-as">Posted as &ldquo;Go 1.26 Release Notes (draft)&rdquo;</p>
+  
+      <p class="summary">The draft release notes list new iterator-returning functions in slices and maps, building on range-over-func from Go 1.23. Commenters debate whether the helpers belong in the standard library.</p>
+      <p class="card-note"><strong class="card-score">5 / 10.</strong> Go, a small but practical standard-library change.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>release-notes</li>
+    <li>standard-library</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.dev/doc/go1.26">Read the release notes</a>
+    <a href="https://news.ycombinator.com/item?id=41000005">44 comments and 98 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="8">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.io/talks/arenas">A talk writeup explains how a bump allocator cut a compiler&#39;s build time by 18%</a></h2>
+  <p class="posted-as">Posted as &ldquo;Arenas all the way down&rdquo;</p>
+  
+      <p class="summary">The writeup covers replacing per-node heap allocations in a compiler&#39;s AST with an arena, and the lifetime changes that required. Build time dropped by 18% on the project&#39;s own test suite.</p>
+      <p class="card-note"><strong class="card-score">4 / 10.</strong> Systems programming, though the compiler itself is outside what you follow.</p>
+      <ul class="tags">
+    <li>memory-allocation</li>
+    <li>compilers</li>
+    <li>performance</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.io/talks/arenas">Read the writeup</a>
+    <a href="https://lobste.rs/s/ghi789">0 comments and 1 point on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+      </ol>
+    </main>
+  
+    <footer class="footer">
+      <p>The closer a story matches what you follow, the bigger it&#39;s set. Stories scoring under 4 were left out.</p>
+    </footer>
+  </div>
+  </body>
+  </html>
+  
+  '''
+# ---
+# name: test_snapshot[dated-light]
+  '''
+  <!doctype html>
+  <html lang="en" data-theme="light">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Newspaper, Monday, 30 November</title>
+  <link rel="stylesheet" href="../static/css/edition.css">
+  </head>
+  <body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="paper-name">Daily Newspaper</span>
+        <a href="../2026-11-29/">Yesterday's paper</a>
+      </div>
+      <h1 class="date">Monday,<br>30 November</h1>
+      <p class="editor-line">Today leans toward Go and systems programming. Eight stories from 412 posts on Hacker News and GitHub, ready at 7:00 am.</p>
+    </header>
+  
+    <main>
+      <p class="notice" role="status">Lobsters was unavailable today, so this paper uses Hacker News and GitHub only.</p>
+  
+      <ol class="stories">
+  <li class="story-row tier-a" value="1">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">10</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals, and this walks through KV-cache memory one step at a time.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News and Lobsters</p>
+  <h2 class="headline headline-lead"><a href="https://example.com/blog/kv-cache-memory">A step-by-step walkthrough of KV-cache memory use in a 7B transformer</a></h2>
+  <p class="posted-as">Posted as &ldquo;Where does all the memory go? KV caches, explained&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/kvcache/1200/630" alt="Diagram of key and value tensors stacked per layer" loading="lazy">
+  
+      <p class="summary">The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows that the cache passes the weights in size at 32k tokens. It compares paged allocation with contiguous buffers and measures a 2.4x throughput gain from paging on a single GPU.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>transformers</li>
+    <li>gpu-memory</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/blog/kv-cache-memory">Read the post</a>
+    <a href="https://news.ycombinator.com/item?id=41000001">184 comments and 612 points on Hacker News</a>
+    <a href="https://lobste.rs/s/abc123">23 comments and 87 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-a" value="2">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">9</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow Go, and this is a new cache library with a carefully measured lock-free read path.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1,240 new stars today, and on Hacker News</p>
+  <h2 class="headline"><a href="https://github.com/example/gocache">Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup</a></h2>
+  <p class="posted-as">Posted as &ldquo;Show HN: Gocache – a lock-free LRU for Go&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gocache/1200/630" alt="Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup" loading="lazy">
+  
+      <p class="summary">Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and its generics-based API.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>caching</li>
+    <li>concurrency</li>
+    <li>open-source</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gocache">View the repository</a>
+    <a href="https://news.ycombinator.com/item?id=41000002">96 comments and 318 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="3">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">8</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals; this is a decoding trick that changes the cost of every token.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.org/papers/draft-verify.pdf">Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model</a></h2>
+  <p class="posted-as">Posted as &ldquo;Draft-and-verify decoding at scale&rdquo;</p>
+  <p class="discussion-only">The article couldn't be fetched, so this summary comes from the comments.</p>
+  
+      
+      <p class="summary">Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often the draft is accepted, which the authors put at 71% on code.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>speculative-decoding</li>
+    <li>research</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.org/papers/draft-verify.pdf">Open the original link</a>
+    <a href="https://news.ycombinator.com/item?id=41000003">1 comment and 241 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="4">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">7</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow developer tools and Go; this cuts the edit-test loop for large modules.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1 new star today</p>
+  <h2 class="headline"><a href="https://github.com/example/gotestwatch">Gotestwatch reruns only the Go tests affected by each saved file</a></h2>
+  <p class="posted-as">Posted as &ldquo;example/gotestwatch&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gotestwatch/1200/630" alt="Preview image for Gotestwatch reruns only the Go tests affected by each saved file" loading="lazy">
+  
+      <p class="summary">Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>testing</li>
+    <li>developer-tools</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gotestwatch">View the repository</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="5">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.net/io-uring-free-lunch">Two engineers benchmark io_uring against epoll and reach opposite conclusions</a></h2>
+  <p class="posted-as">Posted as &ldquo;io_uring is not a free lunch&rdquo;</p>
+  
+      <p class="summary">A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Systems programming, two opposite answers to one question.</p>
+      <ul class="tags">
+    <li>linux</li>
+    <li>io-uring</li>
+    <li>networking</li>
+    <li>benchmarks</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.net/io-uring-free-lunch">Read the post</a>
+    <a href="https://lobste.rs/s/def456">31 comments and 54 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="6">
+    <article>
+      <img class="story-image" src="https://picsum.photos/seed/walfile/1200/630" alt="Graph of disk usage climbing over six hours" loading="lazy">
+  
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.com/postmortems/wal-growth">A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service</a></h2>
+  <p class="posted-as">Posted as &ldquo;The day our database ate the disk&rdquo;</p>
+  
+      <p class="summary">The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Databases and Go, and a failure mode worth knowing before it bites.</p>
+      <ul class="tags">
+    <li>sqlite</li>
+    <li>go</li>
+    <li>postmortem</li>
+    <li>databases</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/postmortems/wal-growth">Read the postmortem</a>
+    <a href="https://news.ycombinator.com/item?id=41000004">72 comments and 156 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="7">
+    <article>
+      
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.dev/doc/go1.26">Go 1.26 draft notes add iterator helpers to the slices and maps packages</a></h2>
+  <p class="posted-as">Posted as &ldquo;Go 1.26 Release Notes (draft)&rdquo;</p>
+  
+      <p class="summary">The draft release notes list new iterator-returning functions in slices and maps, building on range-over-func from Go 1.23. Commenters debate whether the helpers belong in the standard library.</p>
+      <p class="card-note"><strong class="card-score">5 / 10.</strong> Go, a small but practical standard-library change.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>release-notes</li>
+    <li>standard-library</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.dev/doc/go1.26">Read the release notes</a>
+    <a href="https://news.ycombinator.com/item?id=41000005">44 comments and 98 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="8">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.io/talks/arenas">A talk writeup explains how a bump allocator cut a compiler&#39;s build time by 18%</a></h2>
+  <p class="posted-as">Posted as &ldquo;Arenas all the way down&rdquo;</p>
+  
+      <p class="summary">The writeup covers replacing per-node heap allocations in a compiler&#39;s AST with an arena, and the lifetime changes that required. Build time dropped by 18% on the project&#39;s own test suite.</p>
+      <p class="card-note"><strong class="card-score">4 / 10.</strong> Systems programming, though the compiler itself is outside what you follow.</p>
+      <ul class="tags">
+    <li>memory-allocation</li>
+    <li>compilers</li>
+    <li>performance</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.io/talks/arenas">Read the writeup</a>
+    <a href="https://lobste.rs/s/ghi789">0 comments and 1 point on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+      </ol>
+    </main>
+  
+    <footer class="footer">
+      <p>The closer a story matches what you follow, the bigger it&#39;s set. Stories scoring under 4 were left out.</p>
+    </footer>
+  </div>
+  </body>
+  </html>
+  
+  '''
+# ---
+# name: test_snapshot[dated-system]
+  '''
+  <!doctype html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Newspaper, Monday, 30 November</title>
+  <link rel="stylesheet" href="../static/css/edition.css">
+  </head>
+  <body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="paper-name">Daily Newspaper</span>
+        <a href="../2026-11-29/">Yesterday's paper</a>
+      </div>
+      <h1 class="date">Monday,<br>30 November</h1>
+      <p class="editor-line">Today leans toward Go and systems programming. Eight stories from 412 posts on Hacker News and GitHub, ready at 7:00 am.</p>
+    </header>
+  
+    <main>
+      <p class="notice" role="status">Lobsters was unavailable today, so this paper uses Hacker News and GitHub only.</p>
+  
+      <ol class="stories">
+  <li class="story-row tier-a" value="1">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">10</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals, and this walks through KV-cache memory one step at a time.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News and Lobsters</p>
+  <h2 class="headline headline-lead"><a href="https://example.com/blog/kv-cache-memory">A step-by-step walkthrough of KV-cache memory use in a 7B transformer</a></h2>
+  <p class="posted-as">Posted as &ldquo;Where does all the memory go? KV caches, explained&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/kvcache/1200/630" alt="Diagram of key and value tensors stacked per layer" loading="lazy">
+  
+      <p class="summary">The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows that the cache passes the weights in size at 32k tokens. It compares paged allocation with contiguous buffers and measures a 2.4x throughput gain from paging on a single GPU.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>transformers</li>
+    <li>gpu-memory</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/blog/kv-cache-memory">Read the post</a>
+    <a href="https://news.ycombinator.com/item?id=41000001">184 comments and 612 points on Hacker News</a>
+    <a href="https://lobste.rs/s/abc123">23 comments and 87 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-a" value="2">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">9</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow Go, and this is a new cache library with a carefully measured lock-free read path.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1,240 new stars today, and on Hacker News</p>
+  <h2 class="headline"><a href="https://github.com/example/gocache">Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup</a></h2>
+  <p class="posted-as">Posted as &ldquo;Show HN: Gocache – a lock-free LRU for Go&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gocache/1200/630" alt="Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup" loading="lazy">
+  
+      <p class="summary">Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and its generics-based API.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>caching</li>
+    <li>concurrency</li>
+    <li>open-source</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gocache">View the repository</a>
+    <a href="https://news.ycombinator.com/item?id=41000002">96 comments and 318 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="3">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">8</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals; this is a decoding trick that changes the cost of every token.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.org/papers/draft-verify.pdf">Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model</a></h2>
+  <p class="posted-as">Posted as &ldquo;Draft-and-verify decoding at scale&rdquo;</p>
+  <p class="discussion-only">The article couldn't be fetched, so this summary comes from the comments.</p>
+  
+      
+      <p class="summary">Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often the draft is accepted, which the authors put at 71% on code.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>speculative-decoding</li>
+    <li>research</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.org/papers/draft-verify.pdf">Open the original link</a>
+    <a href="https://news.ycombinator.com/item?id=41000003">1 comment and 241 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="4">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">7</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow developer tools and Go; this cuts the edit-test loop for large modules.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1 new star today</p>
+  <h2 class="headline"><a href="https://github.com/example/gotestwatch">Gotestwatch reruns only the Go tests affected by each saved file</a></h2>
+  <p class="posted-as">Posted as &ldquo;example/gotestwatch&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gotestwatch/1200/630" alt="Preview image for Gotestwatch reruns only the Go tests affected by each saved file" loading="lazy">
+  
+      <p class="summary">Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>testing</li>
+    <li>developer-tools</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gotestwatch">View the repository</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="5">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.net/io-uring-free-lunch">Two engineers benchmark io_uring against epoll and reach opposite conclusions</a></h2>
+  <p class="posted-as">Posted as &ldquo;io_uring is not a free lunch&rdquo;</p>
+  
+      <p class="summary">A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Systems programming, two opposite answers to one question.</p>
+      <ul class="tags">
+    <li>linux</li>
+    <li>io-uring</li>
+    <li>networking</li>
+    <li>benchmarks</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.net/io-uring-free-lunch">Read the post</a>
+    <a href="https://lobste.rs/s/def456">31 comments and 54 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="6">
+    <article>
+      <img class="story-image" src="https://picsum.photos/seed/walfile/1200/630" alt="Graph of disk usage climbing over six hours" loading="lazy">
+  
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.com/postmortems/wal-growth">A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service</a></h2>
+  <p class="posted-as">Posted as &ldquo;The day our database ate the disk&rdquo;</p>
+  
+      <p class="summary">The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Databases and Go, and a failure mode worth knowing before it bites.</p>
+      <ul class="tags">
+    <li>sqlite</li>
+    <li>go</li>
+    <li>postmortem</li>
+    <li>databases</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/postmortems/wal-growth">Read the postmortem</a>
+    <a href="https://news.ycombinator.com/item?id=41000004">72 comments and 156 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="7">
+    <article>
+      
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.dev/doc/go1.26">Go 1.26 draft notes add iterator helpers to the slices and maps packages</a></h2>
+  <p class="posted-as">Posted as &ldquo;Go 1.26 Release Notes (draft)&rdquo;</p>
+  
+      <p class="summary">The draft release notes list new iterator-returning functions in slices and maps, building on range-over-func from Go 1.23. Commenters debate whether the helpers belong in the standard library.</p>
+      <p class="card-note"><strong class="card-score">5 / 10.</strong> Go, a small but practical standard-library change.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>release-notes</li>
+    <li>standard-library</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.dev/doc/go1.26">Read the release notes</a>
+    <a href="https://news.ycombinator.com/item?id=41000005">44 comments and 98 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="8">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.io/talks/arenas">A talk writeup explains how a bump allocator cut a compiler&#39;s build time by 18%</a></h2>
+  <p class="posted-as">Posted as &ldquo;Arenas all the way down&rdquo;</p>
+  
+      <p class="summary">The writeup covers replacing per-node heap allocations in a compiler&#39;s AST with an arena, and the lifetime changes that required. Build time dropped by 18% on the project&#39;s own test suite.</p>
+      <p class="card-note"><strong class="card-score">4 / 10.</strong> Systems programming, though the compiler itself is outside what you follow.</p>
+      <ul class="tags">
+    <li>memory-allocation</li>
+    <li>compilers</li>
+    <li>performance</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.io/talks/arenas">Read the writeup</a>
+    <a href="https://lobste.rs/s/ghi789">0 comments and 1 point on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+      </ol>
+    </main>
+  
+    <footer class="footer">
+      <p>The closer a story matches what you follow, the bigger it&#39;s set. Stories scoring under 4 were left out.</p>
+    </footer>
+  </div>
+  </body>
+  </html>
+  
+  '''
+# ---
+# name: test_snapshot[root-dark]
+  '''
+  <!doctype html>
+  <html lang="en" data-theme="dark">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Newspaper, Monday, 30 November</title>
+  <link rel="stylesheet" href="static/css/edition.css">
+  </head>
+  <body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="paper-name">Daily Newspaper</span>
+        <a href="2026-11-29/">Yesterday's paper</a>
+      </div>
+      <h1 class="date">Monday,<br>30 November</h1>
+      <p class="editor-line">Today leans toward Go and systems programming. Eight stories from 412 posts on Hacker News and GitHub, ready at 7:00 am.</p>
+    </header>
+  
+    <main>
+      <p class="notice" role="status">Lobsters was unavailable today, so this paper uses Hacker News and GitHub only.</p>
+  
+      <ol class="stories">
+  <li class="story-row tier-a" value="1">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">10</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals, and this walks through KV-cache memory one step at a time.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News and Lobsters</p>
+  <h2 class="headline headline-lead"><a href="https://example.com/blog/kv-cache-memory">A step-by-step walkthrough of KV-cache memory use in a 7B transformer</a></h2>
+  <p class="posted-as">Posted as &ldquo;Where does all the memory go? KV caches, explained&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/kvcache/1200/630" alt="Diagram of key and value tensors stacked per layer" loading="lazy">
+  
+      <p class="summary">The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows that the cache passes the weights in size at 32k tokens. It compares paged allocation with contiguous buffers and measures a 2.4x throughput gain from paging on a single GPU.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>transformers</li>
+    <li>gpu-memory</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/blog/kv-cache-memory">Read the post</a>
+    <a href="https://news.ycombinator.com/item?id=41000001">184 comments and 612 points on Hacker News</a>
+    <a href="https://lobste.rs/s/abc123">23 comments and 87 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-a" value="2">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">9</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow Go, and this is a new cache library with a carefully measured lock-free read path.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1,240 new stars today, and on Hacker News</p>
+  <h2 class="headline"><a href="https://github.com/example/gocache">Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup</a></h2>
+  <p class="posted-as">Posted as &ldquo;Show HN: Gocache – a lock-free LRU for Go&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gocache/1200/630" alt="Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup" loading="lazy">
+  
+      <p class="summary">Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and its generics-based API.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>caching</li>
+    <li>concurrency</li>
+    <li>open-source</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gocache">View the repository</a>
+    <a href="https://news.ycombinator.com/item?id=41000002">96 comments and 318 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="3">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">8</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals; this is a decoding trick that changes the cost of every token.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.org/papers/draft-verify.pdf">Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model</a></h2>
+  <p class="posted-as">Posted as &ldquo;Draft-and-verify decoding at scale&rdquo;</p>
+  <p class="discussion-only">The article couldn't be fetched, so this summary comes from the comments.</p>
+  
+      
+      <p class="summary">Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often the draft is accepted, which the authors put at 71% on code.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>speculative-decoding</li>
+    <li>research</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.org/papers/draft-verify.pdf">Open the original link</a>
+    <a href="https://news.ycombinator.com/item?id=41000003">1 comment and 241 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="4">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">7</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow developer tools and Go; this cuts the edit-test loop for large modules.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1 new star today</p>
+  <h2 class="headline"><a href="https://github.com/example/gotestwatch">Gotestwatch reruns only the Go tests affected by each saved file</a></h2>
+  <p class="posted-as">Posted as &ldquo;example/gotestwatch&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gotestwatch/1200/630" alt="Preview image for Gotestwatch reruns only the Go tests affected by each saved file" loading="lazy">
+  
+      <p class="summary">Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>testing</li>
+    <li>developer-tools</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gotestwatch">View the repository</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="5">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.net/io-uring-free-lunch">Two engineers benchmark io_uring against epoll and reach opposite conclusions</a></h2>
+  <p class="posted-as">Posted as &ldquo;io_uring is not a free lunch&rdquo;</p>
+  
+      <p class="summary">A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Systems programming, two opposite answers to one question.</p>
+      <ul class="tags">
+    <li>linux</li>
+    <li>io-uring</li>
+    <li>networking</li>
+    <li>benchmarks</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.net/io-uring-free-lunch">Read the post</a>
+    <a href="https://lobste.rs/s/def456">31 comments and 54 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="6">
+    <article>
+      <img class="story-image" src="https://picsum.photos/seed/walfile/1200/630" alt="Graph of disk usage climbing over six hours" loading="lazy">
+  
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.com/postmortems/wal-growth">A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service</a></h2>
+  <p class="posted-as">Posted as &ldquo;The day our database ate the disk&rdquo;</p>
+  
+      <p class="summary">The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Databases and Go, and a failure mode worth knowing before it bites.</p>
+      <ul class="tags">
+    <li>sqlite</li>
+    <li>go</li>
+    <li>postmortem</li>
+    <li>databases</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/postmortems/wal-growth">Read the postmortem</a>
+    <a href="https://news.ycombinator.com/item?id=41000004">72 comments and 156 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="7">
+    <article>
+      
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.dev/doc/go1.26">Go 1.26 draft notes add iterator helpers to the slices and maps packages</a></h2>
+  <p class="posted-as">Posted as &ldquo;Go 1.26 Release Notes (draft)&rdquo;</p>
+  
+      <p class="summary">The draft release notes list new iterator-returning functions in slices and maps, building on range-over-func from Go 1.23. Commenters debate whether the helpers belong in the standard library.</p>
+      <p class="card-note"><strong class="card-score">5 / 10.</strong> Go, a small but practical standard-library change.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>release-notes</li>
+    <li>standard-library</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.dev/doc/go1.26">Read the release notes</a>
+    <a href="https://news.ycombinator.com/item?id=41000005">44 comments and 98 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="8">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.io/talks/arenas">A talk writeup explains how a bump allocator cut a compiler&#39;s build time by 18%</a></h2>
+  <p class="posted-as">Posted as &ldquo;Arenas all the way down&rdquo;</p>
+  
+      <p class="summary">The writeup covers replacing per-node heap allocations in a compiler&#39;s AST with an arena, and the lifetime changes that required. Build time dropped by 18% on the project&#39;s own test suite.</p>
+      <p class="card-note"><strong class="card-score">4 / 10.</strong> Systems programming, though the compiler itself is outside what you follow.</p>
+      <ul class="tags">
+    <li>memory-allocation</li>
+    <li>compilers</li>
+    <li>performance</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.io/talks/arenas">Read the writeup</a>
+    <a href="https://lobste.rs/s/ghi789">0 comments and 1 point on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+      </ol>
+    </main>
+  
+    <footer class="footer">
+      <p>The closer a story matches what you follow, the bigger it&#39;s set. Stories scoring under 4 were left out.</p>
+    </footer>
+  </div>
+  </body>
+  </html>
+  
+  '''
+# ---
+# name: test_snapshot[root-light]
+  '''
+  <!doctype html>
+  <html lang="en" data-theme="light">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Newspaper, Monday, 30 November</title>
+  <link rel="stylesheet" href="static/css/edition.css">
+  </head>
+  <body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="paper-name">Daily Newspaper</span>
+        <a href="2026-11-29/">Yesterday's paper</a>
+      </div>
+      <h1 class="date">Monday,<br>30 November</h1>
+      <p class="editor-line">Today leans toward Go and systems programming. Eight stories from 412 posts on Hacker News and GitHub, ready at 7:00 am.</p>
+    </header>
+  
+    <main>
+      <p class="notice" role="status">Lobsters was unavailable today, so this paper uses Hacker News and GitHub only.</p>
+  
+      <ol class="stories">
+  <li class="story-row tier-a" value="1">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">10</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals, and this walks through KV-cache memory one step at a time.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News and Lobsters</p>
+  <h2 class="headline headline-lead"><a href="https://example.com/blog/kv-cache-memory">A step-by-step walkthrough of KV-cache memory use in a 7B transformer</a></h2>
+  <p class="posted-as">Posted as &ldquo;Where does all the memory go? KV caches, explained&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/kvcache/1200/630" alt="Diagram of key and value tensors stacked per layer" loading="lazy">
+  
+      <p class="summary">The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows that the cache passes the weights in size at 32k tokens. It compares paged allocation with contiguous buffers and measures a 2.4x throughput gain from paging on a single GPU.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>transformers</li>
+    <li>gpu-memory</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/blog/kv-cache-memory">Read the post</a>
+    <a href="https://news.ycombinator.com/item?id=41000001">184 comments and 612 points on Hacker News</a>
+    <a href="https://lobste.rs/s/abc123">23 comments and 87 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-a" value="2">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">9</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow Go, and this is a new cache library with a carefully measured lock-free read path.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1,240 new stars today, and on Hacker News</p>
+  <h2 class="headline"><a href="https://github.com/example/gocache">Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup</a></h2>
+  <p class="posted-as">Posted as &ldquo;Show HN: Gocache – a lock-free LRU for Go&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gocache/1200/630" alt="Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup" loading="lazy">
+  
+      <p class="summary">Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and its generics-based API.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>caching</li>
+    <li>concurrency</li>
+    <li>open-source</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gocache">View the repository</a>
+    <a href="https://news.ycombinator.com/item?id=41000002">96 comments and 318 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="3">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">8</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals; this is a decoding trick that changes the cost of every token.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.org/papers/draft-verify.pdf">Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model</a></h2>
+  <p class="posted-as">Posted as &ldquo;Draft-and-verify decoding at scale&rdquo;</p>
+  <p class="discussion-only">The article couldn't be fetched, so this summary comes from the comments.</p>
+  
+      
+      <p class="summary">Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often the draft is accepted, which the authors put at 71% on code.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>speculative-decoding</li>
+    <li>research</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.org/papers/draft-verify.pdf">Open the original link</a>
+    <a href="https://news.ycombinator.com/item?id=41000003">1 comment and 241 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="4">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">7</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow developer tools and Go; this cuts the edit-test loop for large modules.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1 new star today</p>
+  <h2 class="headline"><a href="https://github.com/example/gotestwatch">Gotestwatch reruns only the Go tests affected by each saved file</a></h2>
+  <p class="posted-as">Posted as &ldquo;example/gotestwatch&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gotestwatch/1200/630" alt="Preview image for Gotestwatch reruns only the Go tests affected by each saved file" loading="lazy">
+  
+      <p class="summary">Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>testing</li>
+    <li>developer-tools</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gotestwatch">View the repository</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="5">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.net/io-uring-free-lunch">Two engineers benchmark io_uring against epoll and reach opposite conclusions</a></h2>
+  <p class="posted-as">Posted as &ldquo;io_uring is not a free lunch&rdquo;</p>
+  
+      <p class="summary">A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Systems programming, two opposite answers to one question.</p>
+      <ul class="tags">
+    <li>linux</li>
+    <li>io-uring</li>
+    <li>networking</li>
+    <li>benchmarks</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.net/io-uring-free-lunch">Read the post</a>
+    <a href="https://lobste.rs/s/def456">31 comments and 54 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="6">
+    <article>
+      <img class="story-image" src="https://picsum.photos/seed/walfile/1200/630" alt="Graph of disk usage climbing over six hours" loading="lazy">
+  
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.com/postmortems/wal-growth">A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service</a></h2>
+  <p class="posted-as">Posted as &ldquo;The day our database ate the disk&rdquo;</p>
+  
+      <p class="summary">The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Databases and Go, and a failure mode worth knowing before it bites.</p>
+      <ul class="tags">
+    <li>sqlite</li>
+    <li>go</li>
+    <li>postmortem</li>
+    <li>databases</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/postmortems/wal-growth">Read the postmortem</a>
+    <a href="https://news.ycombinator.com/item?id=41000004">72 comments and 156 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="7">
+    <article>
+      
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.dev/doc/go1.26">Go 1.26 draft notes add iterator helpers to the slices and maps packages</a></h2>
+  <p class="posted-as">Posted as &ldquo;Go 1.26 Release Notes (draft)&rdquo;</p>
+  
+      <p class="summary">The draft release notes list new iterator-returning functions in slices and maps, building on range-over-func from Go 1.23. Commenters debate whether the helpers belong in the standard library.</p>
+      <p class="card-note"><strong class="card-score">5 / 10.</strong> Go, a small but practical standard-library change.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>release-notes</li>
+    <li>standard-library</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.dev/doc/go1.26">Read the release notes</a>
+    <a href="https://news.ycombinator.com/item?id=41000005">44 comments and 98 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="8">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.io/talks/arenas">A talk writeup explains how a bump allocator cut a compiler&#39;s build time by 18%</a></h2>
+  <p class="posted-as">Posted as &ldquo;Arenas all the way down&rdquo;</p>
+  
+      <p class="summary">The writeup covers replacing per-node heap allocations in a compiler&#39;s AST with an arena, and the lifetime changes that required. Build time dropped by 18% on the project&#39;s own test suite.</p>
+      <p class="card-note"><strong class="card-score">4 / 10.</strong> Systems programming, though the compiler itself is outside what you follow.</p>
+      <ul class="tags">
+    <li>memory-allocation</li>
+    <li>compilers</li>
+    <li>performance</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.io/talks/arenas">Read the writeup</a>
+    <a href="https://lobste.rs/s/ghi789">0 comments and 1 point on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+      </ol>
+    </main>
+  
+    <footer class="footer">
+      <p>The closer a story matches what you follow, the bigger it&#39;s set. Stories scoring under 4 were left out.</p>
+    </footer>
+  </div>
+  </body>
+  </html>
+  
+  '''
+# ---
+# name: test_snapshot[root-system]
+  '''
+  <!doctype html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Newspaper, Monday, 30 November</title>
+  <link rel="stylesheet" href="static/css/edition.css">
+  </head>
+  <body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="paper-name">Daily Newspaper</span>
+        <a href="2026-11-29/">Yesterday's paper</a>
+      </div>
+      <h1 class="date">Monday,<br>30 November</h1>
+      <p class="editor-line">Today leans toward Go and systems programming. Eight stories from 412 posts on Hacker News and GitHub, ready at 7:00 am.</p>
+    </header>
+  
+    <main>
+      <p class="notice" role="status">Lobsters was unavailable today, so this paper uses Hacker News and GitHub only.</p>
+  
+      <ol class="stories">
+  <li class="story-row tier-a" value="1">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">10</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals, and this walks through KV-cache memory one step at a time.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News and Lobsters</p>
+  <h2 class="headline headline-lead"><a href="https://example.com/blog/kv-cache-memory">A step-by-step walkthrough of KV-cache memory use in a 7B transformer</a></h2>
+  <p class="posted-as">Posted as &ldquo;Where does all the memory go? KV caches, explained&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/kvcache/1200/630" alt="Diagram of key and value tensors stacked per layer" loading="lazy">
+  
+      <p class="summary">The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows that the cache passes the weights in size at 32k tokens. It compares paged allocation with contiguous buffers and measures a 2.4x throughput gain from paging on a single GPU.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>transformers</li>
+    <li>gpu-memory</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/blog/kv-cache-memory">Read the post</a>
+    <a href="https://news.ycombinator.com/item?id=41000001">184 comments and 612 points on Hacker News</a>
+    <a href="https://lobste.rs/s/abc123">23 comments and 87 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-a" value="2">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">9</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow Go, and this is a new cache library with a carefully measured lock-free read path.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1,240 new stars today, and on Hacker News</p>
+  <h2 class="headline"><a href="https://github.com/example/gocache">Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup</a></h2>
+  <p class="posted-as">Posted as &ldquo;Show HN: Gocache – a lock-free LRU for Go&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gocache/1200/630" alt="Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup" loading="lazy">
+  
+      <p class="summary">Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and its generics-based API.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>caching</li>
+    <li>concurrency</li>
+    <li>open-source</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gocache">View the repository</a>
+    <a href="https://news.ycombinator.com/item?id=41000002">96 comments and 318 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="3">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">8</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow LLM internals; this is a decoding trick that changes the cost of every token.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.org/papers/draft-verify.pdf">Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model</a></h2>
+  <p class="posted-as">Posted as &ldquo;Draft-and-verify decoding at scale&rdquo;</p>
+  <p class="discussion-only">The article couldn't be fetched, so this summary comes from the comments.</p>
+  
+      
+      <p class="summary">Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often the draft is accepted, which the authors put at 71% on code.</p>
+      <ul class="tags">
+    <li>llm-inference</li>
+    <li>speculative-decoding</li>
+    <li>research</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.org/papers/draft-verify.pdf">Open the original link</a>
+    <a href="https://news.ycombinator.com/item?id=41000003">1 comment and 241 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-row tier-b" value="4">
+    <aside class="margin">
+      <p class="score"><span class="score-numeral">7</span><span class="score-out-of"> / 10</span></p>
+      <p class="margin-note">You follow developer tools and Go; this cuts the edit-test loop for large modules.</p>
+    </aside>
+    <article class="main">
+      <p class="source-line">On GitHub, 1 new star today</p>
+  <h2 class="headline"><a href="https://github.com/example/gotestwatch">Gotestwatch reruns only the Go tests affected by each saved file</a></h2>
+  <p class="posted-as">Posted as &ldquo;example/gotestwatch&rdquo;</p>
+  
+      <img class="story-image" src="https://picsum.photos/seed/gotestwatch/1200/630" alt="Preview image for Gotestwatch reruns only the Go tests affected by each saved file" loading="lazy">
+  
+      <p class="summary">Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>testing</li>
+    <li>developer-tools</li>
+  </ul>
+  <p class="links">
+    <a href="https://github.com/example/gotestwatch">View the repository</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="5">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.net/io-uring-free-lunch">Two engineers benchmark io_uring against epoll and reach opposite conclusions</a></h2>
+  <p class="posted-as">Posted as &ldquo;io_uring is not a free lunch&rdquo;</p>
+  
+      <p class="summary">A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Systems programming, two opposite answers to one question.</p>
+      <ul class="tags">
+    <li>linux</li>
+    <li>io-uring</li>
+    <li>networking</li>
+    <li>benchmarks</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.net/io-uring-free-lunch">Read the post</a>
+    <a href="https://lobste.rs/s/def456">31 comments and 54 points on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="6">
+    <article>
+      <img class="story-image" src="https://picsum.photos/seed/walfile/1200/630" alt="Graph of disk usage climbing over six hours" loading="lazy">
+  
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.com/postmortems/wal-growth">A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service</a></h2>
+  <p class="posted-as">Posted as &ldquo;The day our database ate the disk&rdquo;</p>
+  
+      <p class="summary">The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.</p>
+      <p class="card-note"><strong class="card-score">6 / 10.</strong> Databases and Go, and a failure mode worth knowing before it bites.</p>
+      <ul class="tags">
+    <li>sqlite</li>
+    <li>go</li>
+    <li>postmortem</li>
+    <li>databases</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.com/postmortems/wal-growth">Read the postmortem</a>
+    <a href="https://news.ycombinator.com/item?id=41000004">72 comments and 156 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="7">
+    <article>
+      
+      <p class="source-line">On Hacker News</p>
+  <h2 class="headline"><a href="https://example.dev/doc/go1.26">Go 1.26 draft notes add iterator helpers to the slices and maps packages</a></h2>
+  <p class="posted-as">Posted as &ldquo;Go 1.26 Release Notes (draft)&rdquo;</p>
+  
+      <p class="summary">The draft release notes list new iterator-returning functions in slices and maps, building on range-over-func from Go 1.23. Commenters debate whether the helpers belong in the standard library.</p>
+      <p class="card-note"><strong class="card-score">5 / 10.</strong> Go, a small but practical standard-library change.</p>
+      <ul class="tags">
+    <li>go</li>
+    <li>release-notes</li>
+    <li>standard-library</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.dev/doc/go1.26">Read the release notes</a>
+    <a href="https://news.ycombinator.com/item?id=41000005">44 comments and 98 points on Hacker News</a>
+  </p>
+  
+    </article>
+  </li>
+  <li class="story-card tier-c" value="8">
+    <article>
+      
+      <p class="source-line">On Lobsters</p>
+  <h2 class="headline"><a href="https://example.io/talks/arenas">A talk writeup explains how a bump allocator cut a compiler&#39;s build time by 18%</a></h2>
+  <p class="posted-as">Posted as &ldquo;Arenas all the way down&rdquo;</p>
+  
+      <p class="summary">The writeup covers replacing per-node heap allocations in a compiler&#39;s AST with an arena, and the lifetime changes that required. Build time dropped by 18% on the project&#39;s own test suite.</p>
+      <p class="card-note"><strong class="card-score">4 / 10.</strong> Systems programming, though the compiler itself is outside what you follow.</p>
+      <ul class="tags">
+    <li>memory-allocation</li>
+    <li>compilers</li>
+    <li>performance</li>
+  </ul>
+  <p class="links">
+    <a href="https://example.io/talks/arenas">Read the writeup</a>
+    <a href="https://lobste.rs/s/ghi789">0 comments and 1 point on Lobsters</a>
+  </p>
+  
+    </article>
+  </li>
+      </ol>
+    </main>
+  
+    <footer class="footer">
+      <p>The closer a story matches what you follow, the bigger it&#39;s set. Stories scoring under 4 were left out.</p>
+    </footer>
+  </div>
+  </body>
+  </html>
+  
+  '''
+# ---

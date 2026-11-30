@@ -1,0 +1,37 @@
+{% extends "base.html.j2" %}
+{% set weekday, day_month = copy.date_heading(edition.date) %}
+{% block title %}Daily Newspaper, {{ weekday }} {{ day_month }}{% endblock %}
+{% block body %}
+<div class="page">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="paper-name">Daily Newspaper</span>
+      {% if edition.previous_date %}
+      <a href="{{ base }}{{ edition.previous_date.isoformat() }}/">Yesterday's paper</a>
+      {% endif %}
+    </div>
+    <h1 class="date">{{ weekday }}<br>{{ day_month }}</h1>
+    <p class="editor-line">{{ copy.editor_line(edition) }}</p>
+  </header>
+
+  <main>
+    {% set notice = copy.failure_notice(edition) %}
+    {% if notice %}
+    <p class="notice" role="status">{{ notice }}</p>
+    {% endif %}
+
+    <ol class="stories">
+      {% for rank, story, tier in rows %}
+      {% include "_story_row.html.j2" %}
+      {% endfor %}
+      {% for rank, story in cards %}
+      {% include "_tier_c_card.html.j2" %}
+      {% endfor %}
+    </ol>
+  </main>
+
+  <footer class="footer">
+    <p>{{ copy.footer(edition) }}</p>
+  </footer>
+</div>
+{% endblock %}

@@ -1,0 +1,396 @@
+/* Edition page. Values follow specs/design.md. */
+
+@font-face {
+	font-family: "Sentient";
+	src: url("../fonts/Sentient-Medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sentient";
+	src: url("../fonts/Sentient-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sentient";
+	src: url("../fonts/Sentient-Italic.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Sentient";
+	src: url("../fonts/Sentient-MediumItalic.woff2") format("woff2");
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	src: url("../fonts/IBMPlexSans-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	src: url("../fonts/IBMPlexSans-Medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	src: url("../fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Colour tokens: light defaults, dark via OS preference unless forced light, or forced dark. */
+:root {
+	--bg: #f3f5f8;
+	--ink: #1b2433;
+	--body: #26304a;
+	--note: #3a4458;
+	--muted: #56607a;
+	--link: #2346a8;
+	--link-hover: #16307a;
+	--accent: #e4572e;
+	--accent-text: #b83f1a;
+	--warning-text: #8a3a1c;
+	--surface: #e3e8f0;
+	--rule: #d6dce6;
+	--notice-bg: #ffffff;
+
+	--serif: Sentient, Georgia, serif;
+	--sans: "IBM Plex Sans", system-ui, sans-serif;
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #10151f;
+		--ink: #e6eaf2;
+		--body: #c9d1de;
+		--note: #b9c2d2;
+		--muted: #9aa4b8;
+		--link: #8fb0ff;
+		--link-hover: #b5cbff;
+		--accent: #f0714a;
+		--accent-text: #f0714a;
+		--warning-text: #f2a27e;
+		--surface: #1f2838;
+		--rule: #2a3446;
+		--notice-bg: #1b2332;
+		color-scheme: dark;
+	}
+}
+
+:root[data-theme="dark"] {
+	--bg: #10151f;
+	--ink: #e6eaf2;
+	--body: #c9d1de;
+	--note: #b9c2d2;
+	--muted: #9aa4b8;
+	--link: #8fb0ff;
+	--link-hover: #b5cbff;
+	--accent: #f0714a;
+	--accent-text: #f0714a;
+	--warning-text: #f2a27e;
+	--surface: #1f2838;
+	--rule: #2a3446;
+	--notice-bg: #1b2332;
+	color-scheme: dark;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--body);
+	font-family: var(--sans);
+}
+p,
+h1,
+h2,
+ol,
+ul {
+	margin: 0;
+}
+ol,
+ul {
+	padding: 0;
+	list-style: none;
+}
+img {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: var(--link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+a:hover {
+	color: var(--link-hover);
+}
+a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+/* Page */
+.page {
+	max-width: 1040px;
+	margin: 0 auto;
+	padding: 48px 24px 72px;
+	display: flex;
+	flex-direction: column;
+	gap: 64px;
+}
+main {
+	display: flex;
+	flex-direction: column;
+	gap: 64px;
+}
+
+/* Header */
+.masthead-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 16px;
+	margin-bottom: 32px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+.paper-name {
+	font-weight: 600;
+	color: var(--ink);
+}
+.date {
+	font-family: var(--serif);
+	font-size: clamp(56px, 11vw, 132px);
+	font-weight: 700;
+	line-height: 0.92;
+	letter-spacing: -0.03em;
+	color: var(--ink);
+}
+.editor-line {
+	margin-top: 24px;
+	max-width: 680px;
+	font-family: var(--serif);
+	font-style: italic;
+	font-weight: 400;
+	font-size: 22px;
+	line-height: 1.45;
+	color: var(--note);
+}
+
+/* Source-failure notice */
+.notice {
+	border: 2px solid var(--accent);
+	border-radius: 10px;
+	background: var(--notice-bg);
+	padding: 14px 18px;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--ink);
+}
+
+/* Story list: tier A and B rows span the grid; tier C cards fill it. */
+.stories {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 40px 48px;
+}
+.story-row {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 48px;
+	margin-bottom: 32px;
+} /* + 40px grid gap = 72px */
+.story-row:last-child {
+	margin-bottom: 0;
+}
+.margin {
+	flex: 0 1 190px;
+}
+.main {
+	flex: 999 1 460px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* Margin note */
+.score {
+	font-family: var(--serif);
+	font-style: italic;
+	font-weight: 500;
+	line-height: 0.85;
+	color: var(--accent);
+}
+.tier-a .score-numeral {
+	font-size: 88px;
+}
+.tier-b .score-numeral {
+	font-size: 56px;
+}
+.score-out-of {
+	font-family: var(--serif);
+	font-size: 18px;
+	color: var(--muted);
+}
+.margin-note {
+	margin-top: 12px;
+	font-family: var(--serif);
+	font-style: italic;
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 1.45;
+	color: var(--note);
+}
+
+/* Story main column */
+.source-line {
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--muted);
+}
+.headline {
+	font-family: var(--serif);
+	font-weight: 700;
+	color: var(--ink);
+}
+.headline a {
+	color: var(--ink);
+	text-decoration: none;
+}
+.headline a:hover {
+	color: var(--ink);
+	text-decoration: underline;
+}
+.tier-a .headline {
+	font-size: clamp(28px, 3.6vw, 40px);
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+}
+.tier-b .headline {
+	font-size: 30px;
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+}
+.tier-c .headline {
+	font-size: 22px;
+	line-height: 1.2;
+}
+.headline.headline-lead {
+	font-size: clamp(32px, 4.4vw, 50px);
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+}
+.posted-as {
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--muted);
+}
+.discussion-only {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--warning-text);
+}
+.story-image {
+	width: 100%;
+	aspect-ratio: 1200 / 630;
+	object-fit: cover;
+	border-radius: 10px;
+}
+.tier-b .story-image {
+	max-width: 420px;
+}
+.summary {
+	max-width: 680px;
+	color: var(--body);
+}
+.tier-a .summary {
+	font-size: 18px;
+	line-height: 1.65;
+}
+.tier-b .summary {
+	font-size: 16px;
+	line-height: 1.6;
+}
+.tier-c .summary {
+	font-size: 15px;
+	line-height: 1.6;
+}
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.tags li {
+	background: var(--surface);
+	border-radius: 6px;
+	padding: 3px 9px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--body);
+}
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 22px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+/* Tier C card */
+.story-card article {
+	border-top: 1px solid var(--rule);
+	padding-top: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.story-card .source-line {
+	font-size: 13px;
+}
+.story-card .posted-as {
+	font-size: 12px;
+}
+.card-note {
+	font-family: var(--serif);
+	font-style: italic;
+	font-size: 16px;
+	line-height: 1.45;
+	color: var(--note);
+}
+.card-score {
+	font-weight: 500;
+	color: var(--accent-text);
+}
+
+/* Footer */
+.footer {
+	border-top: 1px solid var(--rule);
+	padding-top: 20px;
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--muted);
+}

@@ -1,0 +1,30 @@
+{# Elements shared by the tier A/B main column and the tier C card. #}
+
+{% macro heading(story, rank) %}
+<p class="source-line">{{ copy.source_line(story) }}</p>
+<h2 class="headline{% if rank == 1 %} headline-lead{% endif %}"><a href="{{ story.link_url }}">{{ story.content.title }}</a></h2>
+<p class="posted-as">Posted as &ldquo;{{ story.original_title }}&rdquo;</p>
+{% if story.grounding == "discussion_only" %}
+<p class="discussion-only">The article couldn't be fetched, so this summary comes from the comments.</p>
+{% endif %}
+{% endmacro %}
+
+{% macro image(story) %}
+{% if story.image_url %}
+<img class="story-image" src="{{ story.image_url }}" alt="{{ copy.image_alt(story) }}" loading="lazy">
+{% endif %}
+{% endmacro %}
+
+{% macro details(story) %}
+<ul class="tags">
+  {% for tag in story.content.tags %}
+  <li>{{ tag }}</li>
+  {% endfor %}
+</ul>
+<p class="links">
+  <a href="{{ story.link_url }}">{{ copy.source_link_label(story) }}</a>
+  {% for item in story.items if item.discussion_url %}
+  <a href="{{ item.discussion_url }}">{{ copy.discussion_link_text(item) }}</a>
+  {% endfor %}
+</p>
+{% endmacro %}
