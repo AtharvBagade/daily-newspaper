@@ -6,15 +6,15 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
 
 The renderer comes first, built against fixture data, so the page can be seen and refined before any backend exists. Later tasks produce the same data from real sources.
 
-- [ ] 1. Build the renderer against fixture data
+- [x] 1. Build the renderer against fixture data
   - 1.1 Create the `uv` project, package layout and a test runner.
     - _Requirements: 14.5_
   - 1.2 Define the models the renderer consumes:
-    - The story card, in two parts. The LLM-written part: title of at most 90 characters, summary, 3–6 tags, relevance 0–10 and relevance reason. The code-set part: original title, grounding (`article`, `readme` or `discussion_only`: which text the summary was written from), image URL, source line data, and links with comment and point counts.
+    - The story card, in two parts. The LLM-written part: title of at most 90 characters, summary, 3–6 tags, relevance 0–10, relevance reason, matched interests (named from the interest profile, used for the editor line) and source-link label. The code-set part: original title, grounding (`article`, `readme` or `discussion_only`: which text the summary was written from), image URL, source line data, and links with comment and point counts.
     - The edition: date, ready time, editor-line inputs, ranked stories, source-failure notes and theme.
     - These are the models the pipeline fills later; keep the LLM-written part as its own model so it can serve as the summary pass's output schema.
     - _Requirements: 5.4, 6.1, 7.1, 10.1, 10.2_
-  - 1.3 Write a fixture edition as JSON covering every case in `design.md`: all three relevance tiers, a story on two sources, a GitHub repository, stories with and without images, a discussion-only summary and a source failure.
+  - 1.3 Write a fixture edition as JSON covering every case in `design.md`: all three relevance tiers, a story on two sources, a GitHub repository, a GitHub repository also posted on Hacker News, stories with and without images, a discussion-only summary and a source failure.
     - _Requirements: 4.3, 6.3, 8.3, 12.2_
   - 1.4 Build the Jinja2 templates to `design.md`: colour tokens as CSS custom properties, self-hosted Sentient and IBM Plex Sans, header with editor line, story tiers by relevance with margin notes, tier C cards, source-failure notice and footer. Render one ranked list with no section headings.
     - _Requirements: 5.5, 8.3, 9.1, 9.2, 9.3, 10.2, 10.8, 12.2, 13.4_
@@ -58,6 +58,7 @@ The renderer comes first, built against fixture data, so the page can be seen an
   - Retry temporary failures with exponential backoff up to the configured attempts; do not retry permanent errors such as invalid credentials; log each retry.
   - Store returned items.
   - When a server fails, record it in the edition notes and continue with the others; when all fail, stop and log without publishing.
+  - Log each source failure to stdout with its kind (temporary or permanent), attempts and reason; the edition only records which sources failed.
   - Write tests with one failing stub server, a server that fails once then succeeds, and all servers failing.
   - _Requirements: 2.1, 2.2, 3.4, 12.1, 12.2, 12.3, 16.1, 17.1, 17.6, 17.7_
 
