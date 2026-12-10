@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-28",
+  "ready_at": "2026-11-28T07:00:00+05:30",
+  "generated_at": "2026-11-28T06:44:03+05:30",
+  "candidate_count": 389,
+  "sources": ["Hacker News", "GitHub", "Lobsters"],
+  "failed_sources": [],
+  "interests": [
+    { "name": "LLM internals", "color": "lavender" },
+    { "name": "Go and systems", "color": "mint" },
+    { "name": "Databases", "color": "apricot" },
+    { "name": "Developer tools", "color": "cyan" },
+    { "name": "AI engineering", "color": "blue" }
+  ],
+  "lean": ["Databases"],
+  "min_relevance": 4,
+  "stories": [
+    {
+      "rank": 1,
+      "relevance": 9,
+      "relevance_reason": "Databases: a storage engine explained from the page layout up.",
+      "matched_interest": "Databases",
+      "title": "Postgres contributor explains how heap-only tuples avoid index writes on update",
+      "original_title": "HOT updates, finally explained",
+      "summary": "The post walks through the page layout Postgres uses for heap-only tuple updates and the conditions under which an update skips every index. It ends with a query that shows how often a table's updates qualify.",
+      "grounding": "article",
+      "tags": ["postgres", "storage-engines", "databases"],
+      "url": "https://example.com/blog/hot-updates",
+      "link_kind": "post",
+      "image": {
+        "url": "https://picsum.photos/seed/hotupdates/1200/630",
+        "alt": "Diagram of a Postgres heap page with a redirected line pointer"
+      },
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=40990001", "comments": 88, "points": 402 },
+        { "source": "Lobsters", "url": "https://lobste.rs/s/jkl012", "comments": 19, "points": 41 }
+      ]
+    },
+    {
+      "rank": 2,
+      "relevance": 7,
+      "relevance_reason": "Databases: an index-tuning tool that explains its own suggestions.",
+      "matched_interest": "Databases",
+      "title": "Pgsuggest proposes Postgres indexes from a query log and shows the plan each one changes",
+      "original_title": "example/pgsuggest",
+      "summary": "Pgsuggest reads a Postgres query log, proposes indexes, and prints the plan before and after each one. The README warns that it ignores write cost, so suggestions need checking against update-heavy tables.",
+      "grounding": "readme",
+      "tags": ["postgres", "indexing", "developer-tools"],
+      "url": "https://github.com/example/pgsuggest",
+      "link_kind": "repository",
+      "image": null,
+      "stars_gained": 386,
+      "discussions": []
+    },
+    {
+      "rank": 3,
+      "relevance": 5,
+      "relevance_reason": "LLM internals, at the level of a short explainer.",
+      "matched_interest": "LLM internals",
+      "title": "An explainer shows how rotary position embeddings encode distance between tokens",
+      "original_title": "RoPE in five pictures",
+      "summary": "The explainer builds rotary position embeddings from 2D rotations and shows why the dot product between two tokens depends only on their distance. It closes with how context-extension methods rescale the rotation.",
+      "grounding": "article",
+      "tags": ["transformers", "positional-encoding", "explainers"],
+      "url": "https://example.org/rope-in-pictures",
+      "link_kind": "post",
+      "image": null,
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Lobsters", "url": "https://lobste.rs/s/mno345", "comments": 12, "points": 33 }
+      ]
+    }
+  ]
+}

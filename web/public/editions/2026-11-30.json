@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "ready_at": "2026-11-30T07:00:00+05:30",
+  "generated_at": "2026-11-30T06:41:12+05:30",
+  "candidate_count": 412,
+  "sources": ["Hacker News", "GitHub", "Lobsters"],
+  "failed_sources": [{ "name": "Lobsters", "attempts": 3 }],
+  "interests": [
+    { "name": "LLM internals", "color": "lavender" },
+    { "name": "Go and systems", "color": "mint" },
+    { "name": "Databases", "color": "apricot" },
+    { "name": "Developer tools", "color": "cyan" },
+    { "name": "AI engineering", "color": "blue" }
+  ],
+  "lean": ["Go and systems", "LLM internals"],
+  "min_relevance": 4,
+  "stories": [
+    {
+      "rank": 1,
+      "relevance": 10,
+      "relevance_reason": "LLM internals, walked through one tensor at a time: where KV-cache memory goes and how paging wins it back.",
+      "matched_interest": "LLM internals",
+      "title": "Engineer rebuilds a paged KV cache in 300 lines of Python and gets 2.4x throughput",
+      "original_title": "You don't understand KV caches (yet)",
+      "summary": "The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows the cache outgrowing the weights at 32k tokens. It then replaces contiguous buffers with fixed-size pages and measures a 2.4x throughput gain on a single GPU.",
+      "grounding": "article",
+      "tags": ["llm-inference", "kv-cache", "gpu-memory"],
+      "url": "https://example.com/blog/kv-cache-memory",
+      "link_kind": "post",
+      "image": {
+        "url": "https://picsum.photos/seed/kvcache/1200/630",
+        "alt": "Diagram of key and value tensors stacked per layer"
+      },
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=41000001", "comments": 184, "points": 612 }
+      ]
+    },
+    {
+      "rank": 2,
+      "relevance": 9,
+      "relevance_reason": "Go and systems, with a lock-free read path measured carefully rather than claimed.",
+      "matched_interest": "Go and systems",
+      "title": "Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup",
+      "original_title": "Show HN: Gocache – a lock-free LRU for Go",
+      "summary": "Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and generics-based API.",
+      "grounding": "readme",
+      "tags": ["go", "caching", "concurrency", "open-source"],
+      "url": "https://github.com/example/gocache",
+      "link_kind": "repository",
+      "image": {
+        "url": "https://picsum.photos/seed/gocache/1200/630",
+        "alt": "Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup"
+      },
+      "stars_gained": 1240,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=41000002", "comments": 96, "points": 318 }
+      ]
+    },
+    {
+      "rank": 3,
+      "relevance": 8,
+      "relevance_reason": "LLM internals: a decoding trick that changes the cost of every generated token.",
+      "matched_interest": "LLM internals",
+      "title": "Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model",
+      "original_title": "Draft-and-verify decoding at scale",
+      "summary": "Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often drafts are accepted, which the authors put at 71% on code.",
+      "grounding": "discussion_only",
+      "tags": ["llm-inference", "speculative-decoding", "research"],
+      "url": "https://example.org/papers/draft-verify.pdf",
+      "link_kind": "paper",
+      "image": null,
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=41000003", "comments": 1, "points": 241 }
+      ]
+    },
+    {
+      "rank": 4,
+      "relevance": 7,
+      "relevance_reason": "Developer tools: it cuts the edit-test loop on large Go modules.",
+      "matched_interest": "Developer tools",
+      "title": "Gotestwatch reruns only the Go tests affected by each saved file",
+      "original_title": "example/gotestwatch",
+      "summary": "Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.",
+      "grounding": "readme",
+      "tags": ["go", "testing", "developer-tools"],
+      "url": "https://github.com/example/gotestwatch",
+      "link_kind": "repository",
+      "image": {
+        "url": "https://picsum.photos/seed/gotestwatch/1200/630",
+        "alt": "Preview image for Gotestwatch reruns only the Go tests affected by each saved file"
+      },
+      "stars_gained": 1,
+      "discussions": []
+    },
+    {
+      "rank": 5,
+      "relevance": 6,
+      "relevance_reason": "Go and systems: two opposite answers to one benchmark question.",
+      "matched_interest": "Go and systems",
+      "title": "Two engineers benchmark io_uring against epoll and reach opposite conclusions",
+      "original_title": "io_uring is not a free lunch",
+      "summary": "A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.",
+      "grounding": "article",
+      "tags": ["linux", "io-uring", "networking", "benchmarks"],
+      "url": "https://example.net/io-uring-free-lunch",
+      "link_kind": "post",
+      "image": null,
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=41000006", "comments": 31, "points": 54 }
+      ]
+    },
+    {
+      "rank": 6,
+      "relevance": 6,
+      "relevance_reason": "Databases: a failure mode worth knowing before it bites.",
+      "matched_interest": "Databases",
+      "title": "A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service",
+      "original_title": "The day our database ate the disk",
+      "summary": "The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.",
+      "grounding": "article",
+      "tags": ["sqlite", "postmortem", "databases"],
+      "url": "https://example.com/postmortems/wal-growth",
+      "link_kind": "postmortem",
+      "image": {
+        "url": "https://picsum.photos/seed/walfile/1200/630",
+        "alt": "Graph of disk usage climbing over six hours"
+      },
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=41000004", "comments": 72, "points": 156 }
+      ]
+    },
+    {
+      "rank": 7,
+      "relevance": 5,
+      "relevance_reason": "AI engineering: practitioners comparing how they test LLM features.",
+      "matched_interest": "AI engineering",
+      "title": "Engineers compare how they test LLM features before shipping them",
+      "original_title": "Ask HN: How do you evaluate LLM features in production?",
+      "summary": "The thread collects approaches from teams shipping LLM features, from golden-set regression tests to sampling live traffic for human review. Most replies say they run both and gate releases on the golden set.",
+      "grounding": "discussion_only",
+      "tags": ["llm-evaluation", "testing", "ask-hn"],
+      "url": null,
+      "link_kind": "discussion",
+      "image": null,
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=41000007", "comments": 203, "points": 145 }
+      ]
+    },
+    {
+      "rank": 8,
+      "relevance": 4,
+      "relevance_reason": "Go and systems, though the compiler itself is outside what you follow.",
+      "matched_interest": "Go and systems",
+      "title": "A talk writeup explains how a bump allocator cut a compiler's build time by 18%",
+      "original_title": "Arenas all the way down",
+      "summary": "The writeup covers replacing per-node heap allocations in a compiler's syntax tree with an arena, and the lifetime changes that required. Build time dropped by 18% on the project's own test suite.",
+      "grounding": "article",
+      "tags": ["memory-allocation", "compilers", "performance"],
+      "url": "https://example.io/talks/arenas",
+      "link_kind": "post",
+      "image": null,
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=41000008", "comments": 0, "points": 1 }
+      ]
+    }
+  ]
+}

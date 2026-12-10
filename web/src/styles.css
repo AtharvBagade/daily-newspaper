@@ -1,0 +1,273 @@
+/* Layout and type for the edition page. Colours come only from umber's tokens. */
+
+:root {
+	--font-serif: Sentient, Georgia, serif;
+	--font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+html {
+	background: var(--paper);
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+	max-width: var(--content-max);
+	margin: 0 auto;
+	padding: 32px var(--content-pad) 64px;
+	box-sizing: border-box;
+}
+
+.page a {
+	color: var(--accent);
+	text-underline-offset: 3px;
+}
+
+/* Header */
+
+.date-line {
+	display: block;
+	font-family: var(--font-serif);
+	font-weight: 700;
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+}
+
+/* Source-failure notice */
+
+.source-failure p {
+	margin: 10px 0 0;
+	max-width: 75ch;
+	color: var(--ink);
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+/* Tiers A and B: a margin note beside each card */
+
+.stories,
+.stories-c {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.stories {
+	display: flex;
+	flex-direction: column;
+	gap: 56px;
+}
+
+.story-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 16px 40px;
+}
+
+.margin-note {
+	flex: 0 1 180px;
+}
+
+.story-row > .story {
+	flex: 999 1 460px;
+}
+
+.score {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	margin: 0;
+}
+
+.score-numeral {
+	color: var(--espresso);
+	font-family: var(--font-serif);
+	font-weight: 700;
+	line-height: 0.85;
+	letter-spacing: -0.03em;
+}
+
+.score--a .score-numeral {
+	font-size: 84px;
+}
+
+.score--b .score-numeral {
+	font-size: 56px;
+}
+
+.margin-reason {
+	margin: 12px 0 0;
+	color: var(--ink-2);
+	font-family: var(--font-serif);
+	font-size: 16px;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 1.45;
+}
+
+/* Tier C: a grid of smaller cards */
+
+.stories-c {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+	gap: 24px;
+}
+
+.stories-c > li {
+	display: flex;
+}
+
+.stories-c .story {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+
+/* Cards in a row share a height; keep their links on the bottom edge. */
+.stories-c .story-links {
+	margin-top: auto;
+}
+
+/* Story card */
+
+.story-image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1200 / 630;
+	object-fit: cover;
+	border-bottom: var(--bw) solid var(--edge);
+}
+
+.story-title {
+	font-family: var(--font-serif);
+	font-weight: 700;
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+}
+
+.story--a .story-title {
+	font-size: clamp(26px, 3.4vw, 38px);
+}
+
+.story--lead .story-title {
+	font-size: clamp(30px, 4vw, 46px);
+}
+
+.story--b .story-title {
+	font-size: 28px;
+}
+
+.story--c .story-title {
+	font-size: 22px;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+}
+
+.page .story-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.page .story-title a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+
+.inline-score {
+	margin: 0 0 12px;
+	color: var(--ink-2);
+	font-family: var(--font-serif);
+	font-size: 16px;
+	line-height: 1.45;
+}
+
+.inline-score strong {
+	color: var(--espresso);
+	font-weight: 700;
+}
+
+.grounding {
+	margin: 0 0 10px;
+}
+
+.summary {
+	max-width: 75ch;
+	margin: 0;
+	color: var(--ink);
+	font-size: 16px;
+	line-height: 1.65;
+}
+
+.story--a .summary {
+	font-size: 17px;
+}
+
+.story--c .summary {
+	font-size: 15px;
+}
+
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tag {
+	border-color: var(--edge);
+}
+
+.tag .tu-badge__dot {
+	display: none;
+}
+
+.story-links {
+	gap: 8px 20px;
+}
+
+.page .story-links a {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.page .story-links a:hover {
+	text-decoration: underline;
+}
+
+/* Footer and page states */
+
+.edition-footer p {
+	margin: 0;
+	max-width: 75ch;
+}
+
+.notice-title {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.notice-body {
+	margin: 12px 0 0;
+	color: var(--ink-2);
+	font-size: 16px;
+	line-height: 1.55;
+}

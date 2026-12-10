@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+web/dist/
+# Sentient's licence allows self-hosting but not redistribution, so each
+# install downloads its own copy (web/scripts/fetch-fonts.mjs).
+web/src/fonts/Sentient-*
+web/src/fonts/LICENSE-Sentient.txt
