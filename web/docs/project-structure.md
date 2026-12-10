@@ -74,35 +74,14 @@ The app currently has one feature, `edition`: fetching and rendering an edition.
 
 ## Enforcing the rules
 
-When ESLint is added, enforce rules 1 and 2 with `import/no-restricted-paths` from `eslint-plugin-import`:
+`eslint.config.js` enforces rules 1 and 2 with `import/no-restricted-paths` from `eslint-plugin-import`:
 
-```js
-'import/no-restricted-paths': [
-	'error',
-	{
-		zones: [
-			// Features don't import from each other. Add one zone per feature.
-			{ target: './src/features/edition', from: './src/features', except: ['./edition'] },
+- Each folder in `src/features/` gets a zone that stops it from importing from another feature. A new feature is covered as soon as its folder exists.
+- Features may not import from `src/app`.
+- Shared folders may not import from `src/features` or `src/app`.
 
-			// Features never import from the app layer.
-			{ target: './src/features', from: './src/app' },
+Run `npm run lint`. `npm test` also runs these rules over `src/` (`eslint.config.test.ts`), so a violation fails the tests too.
 
-			// Shared folders never import from features or the app layer.
-			{
-				target: [
-					'./src/assets',
-					'./src/components',
-					'./src/config',
-					'./src/hooks',
-					'./src/lib',
-					'./src/stores',
-					'./src/testing',
-					'./src/types',
-					'./src/utils',
-				],
-				from: ['./src/features', './src/app'],
-			},
-		],
-	},
-],
-```
+Babel parses the TypeScript for ESLint, because typescript-eslint doesn't support TypeScript 7 yet. These rules only need the imports, not type information. When typescript-eslint supports TypeScript 7, switch to its parser.
+
+Rules 3 to 7 (barrel files, keeping code with its feature, kebab-case names, where tests and CSS go) are checked in review.
