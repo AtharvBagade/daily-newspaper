@@ -1,7 +1,7 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { App } from './App';
-import { readFixture, stubFetch } from './test/fakeFetch';
+import { App } from './app';
+import { readFixture, stubFetch } from '../testing/fake-fetch';
 
 afterEach(() => {
 	cleanup();

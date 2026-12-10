@@ -8,9 +8,9 @@ import { compile } from 'json-schema-to-typescript';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const SCHEMA_ROOT = path.resolve(here, '../../schema');
-export const TYPES_ROOT = path.resolve(here, '../src/types');
+export const TYPES_ROOT = path.resolve(here, '../src/types/generated');
 
-/** Generated type files, keyed by their path relative to src/types. */
+/** Generated type files, keyed by their path relative to src/types/generated. */
 export async function generateTypes() {
 	const files = new Map();
 	const versions = (await readdir(SCHEMA_ROOT)).filter((name) => /^v\d+$/.test(name)).sort();
