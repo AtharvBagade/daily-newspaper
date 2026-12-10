@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const html = readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
+const html = readFileSync(path.resolve(__dirname, '../../index.html'), 'utf8');
 const inlineScript = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
 
 declare global {

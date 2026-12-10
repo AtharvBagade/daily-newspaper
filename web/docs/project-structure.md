@@ -16,6 +16,8 @@ web
     |   +-- routes    # one module per kind of page (edition, missing date, no editions, …)
     |   +-- app.tsx   # main application component: page frame and top bar
     |   +-- router.tsx  # maps the URL to a route
+    |   +-- notice.tsx  # the message card shared by the routes that show no edition
+    |   +-- styles.css  # page-wide styles: fonts, background, page width
     |
     +-- assets        # static files used across the app, such as fonts
     +-- components    # shared components used across the app
@@ -69,24 +71,6 @@ The app currently has one feature, `edition`: fetching and rendering an edition.
 - **umber-react is the component library.** Use its components directly in features. Wrap one in `src/components` only to add behaviour this app shares, never just to rename it.
 - **There is no client-side router.** Moving between editions is a full page load (`design.md`, Reader app). `app/router.tsx` reads `window.location` once and chooses a route. Don't add a routing library or in-app navigation.
 - **Data comes from static JSON files.** Requests for an edition and for `editions.json` live in `features/edition/api/`, built on the shared fetcher in `lib/`. Deciding what a URL shows (latest edition, missing date, failure) is the app layer's job, in `app/router.tsx` and `app/routes/`.
-
-## Where today's files belong
-
-The app in PR #2 predates these rules. Moving its files is a follow-up change:
-
-| Now | Moves to |
-| --- | --- |
-| `src/App.tsx` | `src/app/app.tsx`, with each page state in `src/app/routes/` |
-| `src/load.ts` | Route choice in `src/app/router.tsx`; requests in `src/features/edition/api/`; the fetch wrapper in `src/lib/fetch-json.ts` |
-| `src/copy.ts` | `src/utils/format.ts` |
-| `src/editions/index.tsx` | `src/features/edition/components/edition.tsx` |
-| `src/editions/v1/Edition.tsx` | `src/features/edition/versions/v1/edition.tsx`, splitting out `story-card.tsx` and `margin-note.tsx` |
-| `src/editions/v1/copy.ts` | `src/features/edition/versions/v1/copy.ts` |
-| `src/types/v1/` | `src/types/generated/v1/` (update `scripts/schema-types.mjs`) |
-| `src/fonts/` | `src/assets/fonts/` (update `scripts/fetch-fonts.mjs` and `.gitignore`) |
-| `src/styles.css` | `src/app/styles.css`, with edition styles moved to `src/features/edition/` |
-| `src/test/` | `src/testing/` (`fakeFetch.ts` becomes `fake-fetch.ts`) |
-| `src/theme.test.ts`, `src/contrast.test.ts` | `src/app/` (they test `index.html` and the page's colours) |
 
 ## Enforcing the rules
 

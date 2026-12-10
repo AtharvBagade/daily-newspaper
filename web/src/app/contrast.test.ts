@@ -4,10 +4,10 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import edition from '../public/editions/2026-11-30.json';
+import edition from '../../public/editions/2026-11-30.json';
 
 const tokensCss = readFileSync(
-	path.resolve(__dirname, '../node_modules/umber-react/dist/styles/tokens.css'),
+	path.resolve(__dirname, '../../node_modules/umber-react/dist/styles/tokens.css'),
 	'utf8',
 );
 

@@ -1,7 +1,7 @@
 // Reader-facing sentences for schema version 1 editions.
 
-import { clockTimeOf, count, digits, joinNames, sentenceCase } from '../../copy';
-import type { Discussion, Edition, FailedSource, Story } from '../../types/v1/edition';
+import { clockTimeOf, count, digits, joinNames, sentenceCase } from '../../../../utils/format';
+import type { Discussion, Edition, FailedSource, Story } from '../../../../types/generated/v1/edition';
 
 export type Tier = 'a' | 'b' | 'c';
 
