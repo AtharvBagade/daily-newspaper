@@ -4,27 +4,29 @@
 
 Work top to bottom. A task is done when its tests pass. Tests never call live APIs or live models; use recorded responses and stubbed model output.
 
-The renderer comes first, built against fixture data, so the page can be seen and refined before any backend exists. Later tasks produce the same data from real sources.
+The reader app comes first, built against fixture JSON, so the page can be seen and refined before any backend exists. Later tasks produce the same JSON from real sources.
 
-- [ ] 1. Build the renderer against fixture data
-  - 1.1 Create the `uv` project, package layout and a test runner.
+- [ ] 1. Build the reader app against fixture JSON
+  - 1.1 Create the `uv` project for the pipeline, and a Vite + React + TypeScript app in `web/` that depends on `umber-react`. Add a test runner to each: pytest, and Vitest with Testing Library.
     - _Requirements: 14.5_
-  - 1.2 Define the models the renderer consumes:
-    - The story card, in two parts. The LLM-written part: title of at most 90 characters, summary, 3–6 tags, relevance 0–10 and relevance reason. The code-set part: original title, grounding (`article`, `readme` or `discussion_only`: which text the summary was written from), image URL, source line data, and links with comment and point counts.
-    - The edition: date, ready time, editor-line inputs, ranked stories, source-failure notes and theme.
-    - These are the models the pipeline fills later; keep the LLM-written part as its own model so it can serve as the summary pass's output schema.
+  - 1.2 Define the pydantic models for the edition JSON and `editions.json` as in `design.md`, including `schema_version`. The story's LLM-written part is its own model (title of at most 90 characters, summary, 3–6 tags, relevance 0–10, relevance reason, matched interest) so it can serve as the summary pass's output schema. Grounding, links, image and counts are set by code.
     - _Requirements: 5.4, 6.1, 7.1, 10.1, 10.2_
-  - 1.3 Write a fixture edition as JSON covering every case in `design.md`: all three relevance tiers, a story on two sources, a GitHub repository, stories with and without images, a discussion-only summary and a source failure.
+  - 1.3 Export the models as JSON Schema into `schema/` and generate the app's TypeScript types from it with `json-schema-to-typescript`. Add a check that fails when the generated types are out of date.
+    - _Requirements: 13.5_
+  - 1.4 Write fixture files: an edition JSON covering every case in `design.md` (all three relevance tiers, a story on two sources, a GitHub repository, stories with and without images, a discussion-only summary, a source failure) and an `editions.json` listing it with an earlier edition. Validate both against the schema in a test.
     - _Requirements: 4.3, 6.3, 8.3, 12.2_
-  - 1.4 Build the Jinja2 templates to `design.md`: colour tokens as CSS custom properties, self-hosted Sentient and IBM Plex Sans, header with editor line, story tiers by relevance with margin notes, tier C cards, source-failure notice and footer. Render one ranked list with no section headings.
+  - 1.5 Build the edition page with umber components as `design.md` specifies: `TopBar`, `Hero` with editor line and interest badges, story `Card`s by relevance tier with margin notes, tier C grid, source-failure card and footer, in Sentient and IBM Plex Sans. One ranked list, no section headings.
     - _Requirements: 5.5, 8.3, 9.1, 9.2, 9.3, 10.2, 10.8, 12.2, 13.4_
-  - 1.5 Apply the theme: write `data-theme` on `<html>` for `light` or `dark`, omit it for `system`, and switch tokens with `prefers-color-scheme`. Check both themes against the contrast table in `design.md`.
+  - 1.6 Routing and loading: `/` shows the latest edition from `editions.json`; `/YYYY-MM-DD/` shows that date; fetch `editions.json` and the edition in parallel; "Yesterday's paper" is a normal link to the next entry in `editions.json`; add the loading (`aria-busy`), fetch-failure, missing-date and no-editions states with the copy in `design.md`.
+    - _Requirements: 13.1, 13.2, 13.3_
+  - 1.7 Theme: load `/theme.js` in `<head>` and set umber's `dark` class before first paint from `NEWSPAPER_THEME`, following `prefers-color-scheme` when it is `system`.
     - _Requirements: 18.2, 18.3, 18.4_
-  - 1.6 Add a way to render the fixture to a local folder for previewing, e.g. `python -m newspaper.render fixtures/edition.json out/`.
-  - 1.7 Write snapshot tests of the rendered HTML for the fixture in both themes.
+  - 1.8 Schema versions: render every supported `schema_version`, and show the "needs a newer version of the reader" message for unknown newer ones.
+    - _Requirements: 13.5_
+  - 1.9 Serve the fixtures in development (`npm run dev` with the fixture files in `public/`), and write component tests that render the fixture edition in both themes.
 
 - [ ] 2. Implement configuration loading and the CLI
-  - Define the configuration model: ready time and timezone, lead time, settle window, per-source enable flag and minimum popularity, minimum relevance, maximum stories, interest profile, exclusions, the two model settings, retry settings (attempts for source and model calls, run retry attempts and delay), and the default theme (`system`, `light` or `dark`, default `system`).
+  - Define the configuration model: ready time and timezone, lead time, settle window, per-source enable flag and minimum popularity, minimum relevance, maximum stories, interest profile (each interest with an optional umber pastel `color`), exclusions, the two model settings, retry settings (attempts for source and model calls, run retry attempts and delay), and the default theme (`system`, `light` or `dark`, default `system`).
   - Read secrets only from environment variables.
   - Fail at startup with a message naming the invalid setting.
   - Add `config.example.yaml`.
@@ -91,14 +93,14 @@ The renderer comes first, built against fixture data, so the page can be seen an
   - 10.5 Skip stories that already have a summary for this date, so a retried run does not redo them.
     - _Requirements: 17.5_
 
-- [ ] 11. Publish editions through the renderer
-  - Build the edition model from stored stories and edition notes, including the editor line computed from the interests the published stories match most often.
-  - Render with the task 1 templates to `/YYYY-MM-DD/` and point the site root at the latest edition, keeping earlier editions in place.
-  - Show the source-failure notice from the edition notes.
-  - _Requirements: 12.2, 13.1, 13.2, 13.3, 13.4_
+- [ ] 11. Publish editions as JSON
+  - Build the edition JSON from the final stories: `lean` from the interests the published stories match most often, `interests` with their pastels, `failed_sources`, grounding, links and image for each story.
+  - Validate it against the schema, then write `editions/<date>.json`, update `editions.json` (newest first) and write `theme.js`, each atomically (temporary file, then rename).
+  - Write tests that the output validates, that `editions.json` stays sorted with no duplicate dates when a date is re-run, and that a half-finished write never replaces a good file.
+  - _Requirements: 12.2, 13.1, 13.2, 13.3, 13.4, 13.5, 18.1_
 
 - [ ] 12. Checkpoint: end-to-end with Hacker News only
-  - Run `newspaper run --date` against recorded HN data and stubbed model output and check the generated page by hand.
+  - Run `newspaper run --date` against recorded HN data and stubbed model output and open the edition in the reader app and check it by hand.
 
 - [ ] 13. Build the GitHub source server
   - 13.1 Implement `list_items` with the GitHub Search API for repositories created or pushed in the window.
@@ -130,9 +132,10 @@ The renderer comes first, built against fixture data, so the page can be seen an
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 17.4, 17.5, 17.7_
 
 - [ ] 17. Package for self-hosting
-  - Add a Dockerfile and a Compose file with the newspaper service and a static file server sharing the output volume.
+  - Add a two-stage Dockerfile: a Node stage builds the reader app in `web/`, and the Python stage copies the built files in. On startup the service copies the app files into `/data/site` and writes `theme.js`, without touching `editions/`.
+  - Add a Compose file with the newspaper service and Caddy sharing the `/data` volume, and the `Caddyfile` from `design.md` with the date-path rewrite.
   - Write a README covering configuration, environment variables, starting with one command, and reaching a local model on the host.
-  - _Requirements: 14.4, 14.5_
+  - _Requirements: 13.1, 14.4, 14.5_
 
 - [ ] 18. Checkpoint: fresh-clone test
   - From a fresh clone, follow only the README, set the lead time to 1 minute and the ready time 3 minutes ahead, and confirm the edition is in the browser by the ready time without manual action.

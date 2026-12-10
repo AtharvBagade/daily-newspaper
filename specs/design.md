@@ -2,22 +2,138 @@
 
 ## Overview
 
-This document specifies the reader-facing design of the edition page: layout, typography, colour, components, copy and theming. It is the source of truth for the HTML templates.
+This document specifies how editions are delivered and how they look: the JSON the pipeline writes, the reader app that renders it, and the reader-facing design built on umber.
 
-The system architecture (pipeline, MCP source contract, storage, LLM passes) will be added to this document once it is settled.
+The pipeline architecture (sources, storage, LLM passes) will be added to this document once it is settled.
 
-Reference mock-ups: [Design canvas](https://claude.ai/artifact/2A2Z8p5wpzmWfBueyS1BS9), boards **Edition page, Sentient headlines** (light) and **Edition page, Sentient headlines, dark**.
+## Edition output and reader app
+
+The pipeline's output is data, not pages. Each edition is written as a JSON file, and a static React app built with [umber](https://github.com/AtharvBagade/umber) (`umber-react`) renders it in the browser. The Python side never produces HTML.
+
+### Files the pipeline writes
+
+All under `/data/site`:
+
+| Path | Written | Contents |
+| --- | --- | --- |
+| `editions/<YYYY-MM-DD>.json` | Once per published edition | The edition (schema below) |
+| `editions.json` | After every publish | Every published edition, newest first |
+| `theme.js` | At startup and after every publish | `window.NEWSPAPER_THEME = "system";` (or `"light"` / `"dark"`) from `theme.default` |
+| App files (`index.html`, `assets/…`) | At startup, from the built app in the image | The reader app. Startup replaces app files only, never editions |
+
+Every file is written atomically: write to a temporary file in the same folder, then rename it over the target, so the app never reads a half-written file.
+
+### Edition JSON
+
+```json
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "ready_at": "2026-11-30T07:00:00+05:30",
+  "generated_at": "2026-11-30T06:41:12+05:30",
+  "candidate_count": 412,
+  "sources": ["Hacker News", "GitHub", "Lobsters"],
+  "failed_sources": [{ "name": "Lobsters", "attempts": 3 }],
+  "interests": [
+    { "name": "LLM internals", "color": "lavender" },
+    { "name": "Go and systems", "color": "mint" }
+  ],
+  "lean": ["LLM internals", "Go and systems"],
+  "min_relevance": 5,
+  "stories": [
+    {
+      "rank": 1,
+      "relevance": 9,
+      "relevance_reason": "You follow LLM internals, and this walks through KV-cache memory one step at a time.",
+      "matched_interest": "LLM internals",
+      "title": "Inference engineer rebuilds a paged KV cache in 300 lines of Python…",
+      "original_title": "You don't understand KV caches (yet)",
+      "summary": "…",
+      "grounding": "article",
+      "tags": ["llm-inference", "kv-cache"],
+      "url": "https://…",
+      "link_kind": "post",
+      "image": { "url": "https://…/og.png", "alt": "Preview image for …" },
+      "stars_gained": null,
+      "discussions": [
+        { "source": "Hacker News", "url": "https://news.ycombinator.com/item?id=…", "comments": 184, "points": 612 },
+        { "source": "Lobsters", "url": "https://lobste.rs/s/…", "comments": 21, "points": 48 }
+      ]
+    }
+  ]
+}
+```
+
+- `lean`: the one or two interests the published stories match most often, computed by code at publish. The app turns it into the header's editor line.
+- `interests`: the configured interests and their umber pastel names, so the app can colour badges without reading the config.
+- `link_kind`: `post`, `paper`, `postmortem`, `repository` or `discussion`. It picks the source link's label ("Read the post", "View the repository" and so on).
+- `image`: `null` when the source has none.
+- `stars_gained`: set only for GitHub stories.
+
+### `editions.json`
+
+```json
+{
+  "schema_version": 1,
+  "editions": [
+    { "date": "2026-11-30", "story_count": 7 },
+    { "date": "2026-11-28", "story_count": 5 }
+  ]
+}
+```
+
+The first entry is the latest edition. The entry after an edition is its "Yesterday's paper" link, so a missing day (a failed run) is skipped rather than linked to.
+
+### Schema versioning
+
+- The Python models are the source of truth. They are exported as JSON Schema into `schema/`, and the app's TypeScript types are generated from those files, so the two sides cannot drift.
+- Adding an optional field keeps the version. Removing, renaming or changing the meaning of a field bumps `schema_version`.
+- The app keeps rendering every version it has ever supported, so old editions stay readable after a redesign. An edition with a newer version than the app knows shows: "This edition needs a newer version of the reader."
+
+### Reader app
+
+- Vite, React and TypeScript in `web/`, using `umber-react` components. Built once into static files.
+- Routes:
+  - `/` shows the latest edition.
+  - `/YYYY-MM-DD/` shows that date's edition.
+  - A date with no edition shows "There's no paper for {D Month}." with a link to the latest one.
+- On load, the app fetches `editions.json` and the edition JSON in parallel. For `/` it fetches `editions.json` first, then the latest edition.
+- Moving between editions uses normal links and full page loads, never in-app navigation. The browser then updates the title and focus by itself, which keeps screen readers informed.
+- States:
+  - **Loading:** `aria-busy="true"` on the main region, with the page frame drawn.
+  - **Fetch failure:** "The paper couldn't be loaded. Check that the newspaper service is running, then reload."
+  - **No editions yet:** "No editions yet. The first one will be ready at {ready time}."
+- The page title is `{Weekday}, {D Month} · Daily Newspaper`.
+
+### Serving
+
+Caddy serves `/data/site` as static files, with one rule that sends dated paths to the app:
+
+```
+:8080 {
+	root * /data/site
+	@edition path_regexp ^/\d{4}-\d{2}-\d{2}/?$
+	rewrite @edition /index.html
+	file_server
+}
+```
+
+The `Caddyfile` lives in the repo. Any other path is a normal file or a real 404.
+
+## UI design
+
+Reference mock-ups: [Design canvas](https://claude.ai/artifact/2A2Z8p5wpzmWfBueyS1BS9), boards **Edition page, umber** (light) and **Edition page, umber, dark**.
+
+The page is built from [umber](https://github.com/AtharvBagade/umber) components and follows umber's DESIGN.md: warm paper surfaces, ink text, brown accents, pastels only for categories, sentence case, italics only in running text. Where this document and umber's DESIGN.md disagree on a component's look, umber wins.
 
 ### Design principles
 
-1. **Relevance sets the scale.** How closely a story matches the reader's interests decides how large it is set. There are no relevance bars, badges or meters; the layout itself is the ranking.
-2. **Reading comes first.** Body text is set for comfortable reading: at most about 70 characters per line, generous line height, high contrast.
-3. **One accent.** Orange is used only for relevance scores and the source-failure notice. Everything else is ink, greys and link blue.
-4. **Plain sentences over chrome.** Source, popularity and links are written as short sentences ("184 comments on Hacker News"), not badges, pills or icon rows.
+1. **Relevance sets the scale.** How closely a story matches the reader's interests decides how large it is set. The layout itself is the ranking.
+2. **Reading comes first.** Summaries stay under about 75 characters per line, with generous line height.
+3. **Each interest has one colour.** A configured interest gets one umber pastel, used for its badge on every story and in the header key. Pastels are never used for text or large fills.
+4. **Plain sentences over chrome.** Sources, popularity and links are written as short sentences ("184 comments and 612 points on Hacker News").
 
-## Theming
-
-The page supports a light and a dark theme. The default is set in configuration:
+### Theming
 
 ```yaml
 theme:
@@ -26,217 +142,152 @@ theme:
 
 | Value | Behaviour |
 | --- | --- |
-| `system` (default) | Follows the reader's operating-system setting via `prefers-color-scheme`. |
+| `system` (default) | Follows the reader's operating-system setting via `prefers-color-scheme`, and changes with it. |
 | `light` | Always light. |
 | `dark` | Always dark. |
 
-Implementation:
+- Dark mode is umber's `dark` class on `<html>`. All colours come from umber's tokens; the app defines none of its own.
+- `index.html` loads `/theme.js` synchronously in `<head>`, then a short inline script sets or removes the `dark` class before first paint, so there is no flash of the wrong theme.
 
-- All colours are CSS custom properties on `:root`. The light values are the defaults.
-- The renderer writes `data-theme="light"` or `data-theme="dark"` on `<html>` when `theme.default` is `light` or `dark`, and omits it for `system`.
-- CSS:
+### Colour
 
-```css
-:root { /* light tokens */ }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { /* dark tokens */ }
-}
-:root[data-theme="dark"] { /* dark tokens */ }
-```
+umber's tokens are used as-is. The ones this page relies on:
 
-- No JavaScript and no in-page theme toggle.
+| Use | Token |
+| --- | --- |
+| Page background | `--paper` |
+| Cards, top bar | `--surface` |
+| Headlines, summaries | `--ink` |
+| Margin notes, hero lead | `--ink-2` |
+| Source lines, "Posted as", footer, `/ 10` | `--ink-3` (umber `Label`) |
+| Score numerals | `--espresso` |
+| Links | `--accent` |
+| Interest badges | the interest's pastel, text `--on-cat` |
+| Discussion-only and source-failure badges | `--warning` dot |
 
-## Colour tokens
+Contrast against the surface the text sits on (WCAG 2.1):
 
-| Token | Role | Light | Dark |
+| Pair | Light | Dark | Needed |
 | --- | --- | --- | --- |
-| `--bg` | Page background | `#F3F5F8` | `#10151F` |
-| `--ink` | Headlines, date, strong text | `#1B2433` | `#E6EAF2` |
-| `--body` | Summaries | `#26304A` | `#C9D1DE` |
-| `--note` | Editor line, margin notes | `#3A4458` | `#B9C2D2` |
-| `--muted` | Source line, "Posted as", footer | `#56607A` | `#9AA4B8` |
-| `--link` | Links | `#2346A8` | `#8FB0FF` |
-| `--link-hover` | Link hover | `#16307A` | `#B5CBFF` |
-| `--accent` | Large score numerals, failure notice border, focus ring | `#E4572E` | `#F0714A` |
-| `--accent-text` | Score text below 24px | `#B83F1A` | `#F0714A` |
-| `--warning-text` | Discussion-only note | `#8A3A1C` | `#F2A27E` |
-| `--surface` | Tags | `#E3E8F0` | `#1F2838` |
-| `--rule` | Dividers | `#D6DCE6` | `#2A3446` |
-| `--notice-bg` | Source-failure notice background | `#FFFFFF` | `#1B2332` |
+| `--ink` on `--surface` | 14.5:1 | 13.0:1 | 4.5:1 |
+| `--ink-2` on `--surface` | 8.7:1 | 9.0:1 | 4.5:1 |
+| `--ink-3` on `--paper` | 4.9:1 | 6.1:1 | 4.5:1 |
+| `--accent` on `--surface` | 5.7:1 | 8.2:1 | 4.5:1 |
+| `--espresso` on `--paper` | 10.6:1 | 11.5:1 | 3:1 (large) |
+| `--on-cat` on pastels used | 9.5:1 or more | 6.1:1 or more | 4.5:1 |
 
-Contrast against `--bg` (WCAG 2.1):
+Interest colours: each entry in `interests` may set `color` to one of umber's pastels (`lavender`, `mint`, `blue`, `apricot`, `cyan`, `coral`, `rose`, `acid`). Entries without one are assigned the next unused pastel in that order.
 
-| Pair | Light | Dark | Requirement |
-| --- | --- | --- | --- |
-| `--ink` | 14.3:1 | 15.2:1 | 4.5:1 |
-| `--body` | 12.0:1 | 11.9:1 | 4.5:1 |
-| `--note` | 9.0:1 | 10.2:1 | 4.5:1 |
-| `--muted` | 5.7:1 | 7.3:1 | 4.5:1 |
-| `--link` | 7.7:1 | 8.6:1 | 4.5:1 |
-| `--accent` (24px and larger only) | 3.4:1 | 6.2:1 | 3:1 |
-| `--accent-text` | 5.1:1 | 6.2:1 | 4.5:1 |
-| `--warning-text` | 7.1:1 | 8.9:1 | 4.5:1 |
+### Typography
 
-`--accent` is too light for small text in the light theme. Anything under 24px uses `--accent-text`.
-
-## Typography
+umber sets no font; components inherit the app's.
 
 | Family | Use | Weights | Source |
 | --- | --- | --- | --- |
-| Sentient | Date, headlines, score numerals, editor line, margin notes | 500, 700, italic 400, italic 500 | Self-hosted WOFF2 from Fontshare. ITF Free Font License permits self-hosting via `@font-face`. |
-| IBM Plex Sans | Summaries, source lines, tags, links, notices, footer | 400, 500, 600 | Google Fonts, or self-hosted |
+| Sentient | Date, headlines, score numerals, margin notes | 500, 700, italic 400 | Self-hosted WOFF2 from Fontshare (ITF Free Font License permits self-hosting) |
+| IBM Plex Sans | Everything else | 400, 500, 600 | Self-hosted, or Google Fonts |
 
 Fallbacks: `Sentient, Georgia, serif` and `'IBM Plex Sans', system-ui, sans-serif`. All faces use `font-display: swap`.
 
-### Type scale
-
 | Element | Family | Size | Weight | Line height | Tracking |
 | --- | --- | --- | --- | --- | --- |
-| Date (h1) | Sentient | `clamp(56px, 11vw, 132px)` | 700 | 0.92 | -0.03em |
-| Editor line | Sentient italic | 22px | 400 | 1.45 | 0 |
-| Lead headline (rank 1) | Sentient | `clamp(32px, 4.4vw, 50px)` | 700 | 1.1 | -0.015em |
-| Tier A headline | Sentient | `clamp(28px, 3.6vw, 40px)` | 700 | 1.1 | -0.015em |
-| Tier B headline | Sentient | 30px | 700 | 1.1 | -0.015em |
-| Tier C headline | Sentient | 22px | 700 | 1.2 | 0 |
-| Score numeral, tier A | Sentient italic | 88px | 500 | 0.85 | 0 |
-| Score numeral, tier B | Sentient italic | 56px | 500 | 0.85 | 0 |
+| Date (Hero title) | Sentient | umber Hero: 52 → 84px | 700 | 0.95 | -0.03em |
+| Hero lead (editor line) | Plex | umber Hero: 18 → 20px | 450 | 1.4 | 0 |
+| Lead headline (rank 1) | Sentient | `clamp(30px, 4vw, 46px)` | 700 | 1.08 | -0.02em |
+| Tier A headline | Sentient | `clamp(26px, 3.4vw, 38px)` | 700 | 1.08 | -0.02em |
+| Tier B headline | Sentient | 28px | 700 | 1.08 | -0.02em |
+| Tier C headline | Sentient | 22px | 700 | 1.15 | -0.015em |
+| Score numeral, tier A / B | Sentient, upright | 84px / 56px | 700 | 0.85 | -0.03em |
 | Margin note | Sentient italic | 16px | 400 | 1.45 | 0 |
-| Summary, tier A | Plex | 18px | 400 | 1.65 | 0 |
-| Summary, tiers B and C | Plex | 16px / 15px | 400 | 1.6 | 0 |
-| Source line | Plex | 14px (13px in C) | 400 | 1.4 | 0 |
-| "Posted as" line | Plex | 13px (12px in C) | 400 | 1.4 | 0 |
-| Tags | Plex | 12px | 400 | 1.4 | 0 |
-| Links | Plex | 14px | 400 | 1.4 | 0 |
+| Summary, tier A / B / C | Plex | 17px / 16px / 15px | 400 | 1.65 | 0 |
+| Labels, badges, links | Plex | umber defaults (12–14px) | 600 | 1.4 | 0 |
 
-Summaries are capped at `max-width: 680px` to keep lines under about 75 characters.
+Score numerals are upright: umber allows italics only in running text.
 
-## Layout
-
-Page container: `max-width: 1040px`, centred, padding `48px 24px 72px`. Vertical gap between header, stories and footer: 64px.
+### Layout
 
 ```
-┌──────────────────────────────────────────────────────────┐
-│ Daily Newspaper                       Yesterday's paper  │
-│                                                          │
-│ Monday,                                                  │
-│ 30 November                          (date, h1)          │
-│ Today leans toward LLM internals and Go. …  (editor line)│
-├──────────────────────────────────────────────────────────┤
-│ [source-failure notice, only when a source failed]       │
-├────────────┬─────────────────────────────────────────────┤
-│ 9 / 10     │ On Hacker News and Lobsters                 │
-│ margin     │ HEADLINE (tier A)                           │
-│ note       │ Posted as "…"                               │
-│            │ [image, full width]                         │
-│            │ Summary …                                   │
-│            │ tags · links                                │
-├────────────┼─────────────────────────────────────────────┤
-│ 8 / 10     │ Headline (tier B)                           │
-│ note       │ [image, max 420px]  summary  tags  links    │
-├────────────┴─────────────────────────────────────────────┤
-│ ┌──────────────────────┐  ┌──────────────────────┐       │
-│ │ tier C card          │  │ tier C card          │       │
-│ └──────────────────────┘  └──────────────────────┘       │
-├──────────────────────────────────────────────────────────┤
-│ footer                                                   │
-└──────────────────────────────────────────────────────────┘
+┌ TopBar: ← Yesterday's paper   Daily Newspaper ──────────────┐
+│ ┌ Hero ───────────────────────────────────────────────────┐ │
+│ │ Monday,                                                 │ │
+│ │ 30 November                                             │ │
+│ │ Today leans toward LLM internals and Go. Seven stories… │ │
+│ │ [LLM internals] [Go and systems] [AI engineering] …     │ │
+│ └─────────────────────────────────────────────────────────┘ │
+│ [source-failure card, only when a source failed]            │
+│ 9 / 10      ┌ Card ─────────────────────────────────────┐   │
+│ margin      │ On Hacker News and Lobsters [LLM internals]│   │
+│ note        │ image                                     │   │
+│             │ Headline / Posted as "…"                  │   │
+│             │ summary, tags                             │   │
+│             │ links                                     │   │
+│             └───────────────────────────────────────────┘   │
+│ 8 / 10      ┌ Card (tier B) ─────────────────────────────┐  │
+│ ┌ Card (tier C) ─────────┐  ┌ Card (tier C) ─────────┐      │
+│ footer                                                      │
+└─────────────────────────────────────────────────────────────┘
 ```
+
+- Content width: umber's `--content-max` (1120px), side padding `--content-pad`, top padding 32px, gap 48px between header, stories and footer.
+- Tiers A and B: a flex row with `flex-wrap: wrap`, gap `16px 40px`. Margin column `flex: 0 1 180px`; card `flex: 999 1 460px`. Gap between stories 56px. On narrow screens the margin note wraps above its card.
+- Tier C: grid `repeat(auto-fit, minmax(300px, 1fr))`, gap 24px. One column below about 650px.
 
 ### Relevance tiers
 
-Every story is placed in a tier by its relevance score. Stories keep their rank order: tiers A and B render as one column in rank order, then tier C as a grid in rank order.
+Stories keep rank order: tiers A and B in one column, then tier C as a grid.
 
-| Tier | Score | Layout | Score display | Image |
-| --- | --- | --- | --- | --- |
-| A | 9–10 | Margin note column + main column | 88px numeral in margin | Full width of main column |
-| B | 7–8 | Margin note column + main column | 56px numeral in margin | Up to 420px wide |
-| C | 5–6 | Grid card, `repeat(auto-fit, minmax(280px, 1fr))`, gap 40px 48px | Inline: "6 / 10." before the note, `--accent-text` | Full card width, above the source line |
+| Tier | Score | Score display | Headline |
+| --- | --- | --- | --- |
+| A | 9–10 | 84px numeral in the margin, note below | Tier A size; rank 1 uses the lead size |
+| B | 7–8 | 56px numeral in the margin, note below | 28px |
+| C | from `min_relevance` to 6 | Inline in the card: "**6 / 10.** note" | 22px |
 
-The rank 1 story uses the lead headline size regardless of tier. Stories scoring under the configured minimum relevance are not shown (Requirement 10.5).
+### Components
 
-### Story row (tiers A and B)
+| Part of the page | umber component | Notes |
+| --- | --- | --- |
+| Top bar | `TopBar` | `back` = "Yesterday's paper" to the previous edition (omitted on the oldest); `breadcrumb` = "Daily Newspaper" |
+| Header | `Hero` | `title` = the date as `{Weekday},` / `{D Month}` in Sentient; `lead` = editor line; children = one pastel `Badge` per interest in `interests` that appears today |
+| Source-failure notice | `Card variant="flat"` with a status `Badge` (`status="warning"`, "Source unavailable") | `role="status"`. Copy: "{Source} didn't respond after {N} attempts, so today's paper uses {remaining sources} only." |
+| Story (tiers A and B) | `Card` with `data-cat` = the interest's pastel | Parts in order below |
+| Story (tier C) | `Card` | Same parts, smaller sizes, score inline |
+| Footer | `Label` | "The closer a story matches what you follow, the bigger it's set. Stories scoring under {min_relevance} were left out." |
 
-- A flex row with `flex-wrap: wrap` and gap `12px 48px`.
-- Margin column: `flex: 0 1 190px`. Main column: `flex: 999 1 460px; min-width: 0`.
-- Vertical gap between stories: 72px.
-- On narrow screens the margin column wraps above the main column and reads as an intro note.
+Story card, in order:
 
-### Responsive behaviour
+1. `CardMeta`: `Label` with the source line on the left ("On Hacker News and Lobsters", or "On GitHub, {N} new stars today"); pastel `Badge` with the matched interest on the right.
+2. Image, when `image` is set: full card width, `aspect-ratio: 1200 / 630`, `object-fit: cover`, bottom border `--edge`, `alt` from the JSON. Nothing when `image` is `null`.
+3. `CardHeader`: `CardTitle` (the rewritten title, linked to `url`, in Sentient at the tier's size) and `CardDescription` with `Posted as "{original_title}"`.
+4. `CardContent`:
+    - A status `Badge` with `status="warning"` reading "Summarized from the comments", only when `grounding` is `discussion_only` (Requirement 6.3).
+    - The summary.
+    - Tags as outlined status-tone `Badge`s with no dot.
+5. `CardFooter`: links. First the source link, labelled by `link_kind`: "Read the post", "Read the paper", "Read the postmortem", "View the repository". Use "Open the original link" when `grounding` is `discussion_only` and a URL exists, and nothing when there is no URL. Then one link per discussion: "{comments} comments and {points} points on {source}".
 
-- No fixed widths except `max-width` caps. Everything reflows at 360px.
-- The date scales with `clamp()` and breaks onto two lines ("Monday," / "30 November").
-- Tier C collapses to one column below about 650px.
+Margin note (tiers A and B), beside the card: the score in Sentient 700, `--espresso`, followed by ` / 10` as a `Label`; below it `relevance_reason` in Sentient italic, `--ink-2`. Pass 1 writes the reason as a margin note: lead with the matched interest in the reader's words, then why.
 
-## Components
+### Accessibility
 
-### Header
+- umber supplies focus rings (3px `--accent`), reduced-motion handling and accessible markup for each component.
+- Stories are ordered lists (`<ol>`), so screen readers announce rank.
+- The date is the page's only `h1`; story titles are `h2` in tiers A and B and `h3` in tier C.
+- Moving between editions is a full page load (see Reader app), so the browser announces the new page.
+- Images use `alt` from the JSON, which defaults to "Preview image for {title}".
 
-- Top row: paper name (Plex 14px, 600, `--ink`) on the left, "Yesterday's paper" link on the right. The link is omitted on the first edition.
-- Date as the page's `h1`, formatted `{Weekday},` newline `{D Month}`.
-- Editor line, generated in code (not by the LLM):
-  - `Today leans toward {A} and {B}.` where A and B are the interests matched most often by the published stories. With one dominant interest: `Today leans toward {A}.`
-  - Followed by: `{N} stories from {M} posts on {sources}, ready at {ready time}.` Numbers under 10 are written as words.
-
-### Source-failure notice
-
-- Shown only when a source failed (Requirement 12.2). `role="status"`.
-- 2px `--accent` border, 10px radius, `--notice-bg` background, Plex 15px.
-- Copy: `{Source} didn't respond after {N} attempts, so today's paper uses {remaining sources} only.`
-
-### Margin note (tiers A and B)
-
-- Score numeral: `{score}` in Sentient italic, `--accent`, followed by ` / 10` at 18px in `--muted`.
-- Note: the story card's `relevance_reason`, one sentence, Sentient italic 16px, `--note`.
-- Pass 1 must write the reason as a margin note: lead with the matched interest in the reader's own words, then why. Example: "You follow LLM internals, and this walks through KV-cache memory one step at a time."
-
-### Story main column
-
-Order of elements:
-
-1. Source line (`--muted`):
-   - Discussion sources: `On Hacker News`, `On Hacker News and Lobsters`.
-   - GitHub: `On GitHub, {N} new stars today`.
-2. Headline: the rewritten title, linked to the source. Link colour is `--ink`, no underline.
-3. `Posted as "{original title}"` (Requirement 5.5).
-4. Discussion-only note, shown when the story's grounding is `discussion_only` (Requirement 6.3): "The article couldn't be fetched, so this summary comes from the comments." in `--warning-text`, 13px, 500. Grounding is set by the enrich step from what was actually fetched, never by the model, so the note cannot be dropped by a model mistake.
-5. Image, when available (Requirement 8): `aspect-ratio: 1200 / 630`, `object-fit: cover`, 10px radius, descriptive `alt` text. No placeholder when absent.
-6. Summary.
-7. Tags: 12px Plex on `--surface`, 6px radius, padding `3px 9px`, gap 6px.
-8. Links row, gap `6px 22px`:
-   - Source link: `Read the post`, `Read the paper`, `Read the postmortem` or `View the repository`, by source type; `Open the original link` when the article couldn't be fetched.
-   - One per discussion: `{comments} comments and {points} points on {Source}`, e.g. "184 comments and 612 points on Hacker News" (Requirement 9.2). The mock-ups show comments only; points are required.
-
-### Tier C card
-
-- Top border 1px `--rule`, padding-top 20px, vertical gap 10px.
-- Same elements as the main column, plus the inline score and note after the summary: "**6 / 10.** Systems programming, two opposite answers to one question."
-
-### Footer
-
-- 1px `--rule` top border, Plex 14px, `--muted`.
-- Copy: "The closer a story matches what you follow, the bigger it's set. Stories scoring under {min_relevance} were left out."
-
-## Interaction and accessibility
-
-- Every link has a visible focus ring: `outline: 2px solid var(--accent); outline-offset: 3px`.
-- Links are underlined (1px, offset 3px) except headline links, which are identified by size and position.
-- Stories are an ordered list (`<ol>`), so screen readers announce rank.
-- Images carry descriptive `alt` text from the source when available, otherwise "Preview image for {title}".
-- No motion.
-
-## Requirement traceability
+### Requirement traceability
 
 | Requirement | Where in this design |
 | --- | --- |
-| 5.1–5.4 Factual titles | Story headline |
-| 5.5 Original title | "Posted as" line |
-| 6.3 Discussion-only label | Discussion-only note |
-| 7.1 Tags | Tags |
-| 8.1–8.3 Images | Image rules; no placeholder when absent |
-| 9.1–9.3 Story details | Source line, links row |
-| 10.2 Relevance reason | Margin note and tier C note |
-| 10.4, 10.8 Ranked list | Relevance tiers, rank order preserved, no section headings |
-| 12.2 Source-failure note | Source-failure notice |
-| 13.1–13.3 Web delivery | Header navigation |
-| 13.4 Editor line | Header |
-| 18.1–18.2 Theme | Theming |
+| 5.1–5.4 Factual titles | `CardTitle` |
+| 5.5 Original title | `CardDescription` "Posted as" |
+| 6.3 Discussion-only label | Warning status badge |
+| 7.1 Tags | Outlined badges |
+| 8.1–8.3 Images | Image rules; nothing when absent |
+| 9.1–9.3 Story details | `CardMeta` source line, `CardFooter` links |
+| 10.2 Relevance reason | Margin note and tier C inline note |
+| 10.4, 10.8 Ranked list | Relevance tiers, rank order kept, no section headings |
+| 12.2 Source-failure note | Source-failure card |
+| 13.1–13.3 Web delivery | Reader app routes, `editions.json` |
+| 13.4 Editor line | `Hero` lead from `lean` |
+| 13.5 Old editions stay readable | Schema versioning |
+| 18.1–18.4 Theme | Theming; umber tokens |

@@ -165,6 +165,7 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 2. The system SHALL show the latest edition at the site root.
 3. The system SHALL keep earlier editions available at their dated URLs.
 4. The system SHALL show at the top of each edition a one-line summary naming the interests that the edition's stories most often match.
+5. WHEN the edition page's design changes THEN the system SHALL keep earlier editions readable.
 
 ### Requirement 14: Self-hosting and configuration
 
