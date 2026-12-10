@@ -1,0 +1,2545 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the fixture edition in the dark theme > renders the whole page 1`] = `
+<div>
+  <header
+    class="tu-base tu-topbar"
+  >
+    <a
+      class="tu-topbar__back"
+      href="/2026-11-28/"
+    >
+      <svg
+        aria-hidden="true"
+        fill="none"
+        focusable="false"
+        height="16"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M19 12H5m6-6-6 6 6 6"
+        />
+      </svg>
+      <span>
+        Yesterday's paper
+      </span>
+    </a>
+    <span
+      class="tu-base tu-label tu-topbar__crumb"
+    >
+      Daily Newspaper
+    </span>
+  </header>
+  <main
+    aria-busy="false"
+    class="page"
+  >
+    <section
+      aria-labelledby="_r_1_"
+      class="tu-base tu-hero edition-hero"
+    >
+      <h1
+        class="tu-hero__title"
+        id="_r_1_"
+      >
+        <span
+          class="date-line"
+        >
+          Monday,
+        </span>
+         
+        <span
+          class="date-line"
+        >
+          30 November
+        </span>
+      </h1>
+      <p
+        class="tu-hero__lead"
+      >
+        Today leans toward Go and systems and LLM internals. Eight stories from 412 posts on Hacker News and GitHub, ready at 7:00 am.
+      </p>
+      <div
+        class="tu-hero__badges"
+      >
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--lavender);"
+        >
+          LLM internals
+        </span>
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--mint);"
+        >
+          Go and systems
+        </span>
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--apricot);"
+        >
+          Databases
+        </span>
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--cyan);"
+        >
+          Developer tools
+        </span>
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--blue);"
+        >
+          AI engineering
+        </span>
+      </div>
+    </section>
+    <div
+      class="tu-base tu-card source-failure"
+      data-variant="flat"
+    >
+      <div
+        class="tu-base tu-card__content"
+      >
+        <div
+          role="status"
+        >
+          <span
+            class="tu-base tu-badge"
+            data-status="warning"
+            data-tone="status"
+          >
+            <span
+              aria-hidden="true"
+              class="tu-badge__dot"
+            />
+            Source unavailable
+          </span>
+          <p>
+            Lobsters didn't respond after three attempts, so today's paper uses Hacker News and GitHub only.
+          </p>
+        </div>
+      </div>
+    </div>
+    <ol
+      class="stories"
+    >
+      <li
+        class="story-row"
+      >
+        <div
+          class="margin-note"
+        >
+          <p
+            class="score score--a"
+          >
+            <span
+              class="score-numeral"
+            >
+              10
+            </span>
+            <span
+              class="tu-base tu-label"
+            >
+               / 10
+            </span>
+          </p>
+          <p
+            class="margin-reason"
+          >
+            LLM internals, walked through one tensor at a time: where KV-cache memory goes and how paging wins it back.
+          </p>
+        </div>
+        <article
+          class="tu-base tu-card story story--a story--lead"
+          data-cat="lavender"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--lavender);"
+            >
+              LLM internals
+            </span>
+          </div>
+          <img
+            alt="Diagram of key and value tensors stacked per layer"
+            class="story-image"
+            decoding="async"
+            height="630"
+            loading="eager"
+            src="https://picsum.photos/seed/kvcache/1200/630"
+            width="1200"
+          />
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h2
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.com/blog/kv-cache-memory"
+              >
+                Engineer rebuilds a paged KV cache in 300 lines of Python and gets 2.4x throughput
+              </a>
+            </h2>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              You don't understand KV caches (yet)
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="summary"
+            >
+              The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows the cache outgrowing the weights at 32k tokens. It then replaces contiguous buffers with fixed-size pages and measures a 2.4x throughput gain on a single GPU.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  llm-inference
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  kv-cache
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  gpu-memory
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.com/blog/kv-cache-memory"
+            >
+              Read the post
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000001"
+            >
+              184 comments and 612 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li
+        class="story-row"
+      >
+        <div
+          class="margin-note"
+        >
+          <p
+            class="score score--a"
+          >
+            <span
+              class="score-numeral"
+            >
+              9
+            </span>
+            <span
+              class="tu-base tu-label"
+            >
+               / 10
+            </span>
+          </p>
+          <p
+            class="margin-reason"
+          >
+            Go and systems, with a lock-free read path measured carefully rather than claimed.
+          </p>
+        </div>
+        <article
+          class="tu-base tu-card story story--a"
+          data-cat="mint"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On GitHub, 1,240 new stars today, and on Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--mint);"
+            >
+              Go and systems
+            </span>
+          </div>
+          <img
+            alt="Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup"
+            class="story-image"
+            decoding="async"
+            height="630"
+            loading="lazy"
+            src="https://picsum.photos/seed/gocache/1200/630"
+            width="1200"
+          />
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h2
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://github.com/example/gocache"
+              >
+                Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup
+              </a>
+            </h2>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              Show HN: Gocache – a lock-free LRU for Go
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="summary"
+            >
+              Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and generics-based API.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  go
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  caching
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  concurrency
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  open-source
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://github.com/example/gocache"
+            >
+              View the repository
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000002"
+            >
+              96 comments and 318 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li
+        class="story-row"
+      >
+        <div
+          class="margin-note"
+        >
+          <p
+            class="score score--b"
+          >
+            <span
+              class="score-numeral"
+            >
+              8
+            </span>
+            <span
+              class="tu-base tu-label"
+            >
+               / 10
+            </span>
+          </p>
+          <p
+            class="margin-reason"
+          >
+            LLM internals: a decoding trick that changes the cost of every generated token.
+          </p>
+        </div>
+        <article
+          class="tu-base tu-card story story--b"
+          data-cat="lavender"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--lavender);"
+            >
+              LLM internals
+            </span>
+          </div>
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h2
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.org/papers/draft-verify.pdf"
+              >
+                Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model
+              </a>
+            </h2>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              Draft-and-verify decoding at scale
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="grounding"
+            >
+              <span
+                class="tu-base tu-badge"
+                data-status="warning"
+                data-tone="status"
+              >
+                <span
+                  aria-hidden="true"
+                  class="tu-badge__dot"
+                />
+                Summarized from the comments
+              </span>
+            </p>
+            <p
+              class="summary"
+            >
+              Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often drafts are accepted, which the authors put at 71% on code.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  llm-inference
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  speculative-decoding
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  research
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.org/papers/draft-verify.pdf"
+            >
+              Open the original link
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000003"
+            >
+              1 comment and 241 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li
+        class="story-row"
+      >
+        <div
+          class="margin-note"
+        >
+          <p
+            class="score score--b"
+          >
+            <span
+              class="score-numeral"
+            >
+              7
+            </span>
+            <span
+              class="tu-base tu-label"
+            >
+               / 10
+            </span>
+          </p>
+          <p
+            class="margin-reason"
+          >
+            Developer tools: it cuts the edit-test loop on large Go modules.
+          </p>
+        </div>
+        <article
+          class="tu-base tu-card story story--b"
+          data-cat="cyan"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On GitHub, 1 new star today
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--cyan);"
+            >
+              Developer tools
+            </span>
+          </div>
+          <img
+            alt="Preview image for Gotestwatch reruns only the Go tests affected by each saved file"
+            class="story-image"
+            decoding="async"
+            height="630"
+            loading="lazy"
+            src="https://picsum.photos/seed/gotestwatch/1200/630"
+            width="1200"
+          />
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h2
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://github.com/example/gotestwatch"
+              >
+                Gotestwatch reruns only the Go tests affected by each saved file
+              </a>
+            </h2>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              example/gotestwatch
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="summary"
+            >
+              Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  go
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  testing
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  developer-tools
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://github.com/example/gotestwatch"
+            >
+              View the repository
+            </a>
+          </div>
+        </article>
+      </li>
+    </ol>
+    <ol
+      class="stories-c"
+      start="5"
+    >
+      <li>
+        <article
+          class="tu-base tu-card story story--c"
+          data-cat="mint"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--mint);"
+            >
+              Go and systems
+            </span>
+          </div>
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h3
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.net/io-uring-free-lunch"
+              >
+                Two engineers benchmark io_uring against epoll and reach opposite conclusions
+              </a>
+            </h3>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              io_uring is not a free lunch
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="inline-score"
+            >
+              <strong>
+                6
+                 / 10.
+              </strong>
+               
+              <em>
+                Go and systems: two opposite answers to one benchmark question.
+              </em>
+            </p>
+            <p
+              class="summary"
+            >
+              A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  linux
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  io-uring
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  networking
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  benchmarks
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.net/io-uring-free-lunch"
+            >
+              Read the post
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000006"
+            >
+              31 comments and 54 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article
+          class="tu-base tu-card story story--c"
+          data-cat="apricot"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--apricot);"
+            >
+              Databases
+            </span>
+          </div>
+          <img
+            alt="Graph of disk usage climbing over six hours"
+            class="story-image"
+            decoding="async"
+            height="630"
+            loading="lazy"
+            src="https://picsum.photos/seed/walfile/1200/630"
+            width="1200"
+          />
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h3
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.com/postmortems/wal-growth"
+              >
+                A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service
+              </a>
+            </h3>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              The day our database ate the disk
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="inline-score"
+            >
+              <strong>
+                6
+                 / 10.
+              </strong>
+               
+              <em>
+                Databases: a failure mode worth knowing before it bites.
+              </em>
+            </p>
+            <p
+              class="summary"
+            >
+              The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  sqlite
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  postmortem
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  databases
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.com/postmortems/wal-growth"
+            >
+              Read the postmortem
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000004"
+            >
+              72 comments and 156 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article
+          class="tu-base tu-card story story--c"
+          data-cat="blue"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--blue);"
+            >
+              AI engineering
+            </span>
+          </div>
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h3
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://news.ycombinator.com/item?id=41000007"
+              >
+                Engineers compare how they test LLM features before shipping them
+              </a>
+            </h3>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              Ask HN: How do you evaluate LLM features in production?
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="inline-score"
+            >
+              <strong>
+                5
+                 / 10.
+              </strong>
+               
+              <em>
+                AI engineering: practitioners comparing how they test LLM features.
+              </em>
+            </p>
+            <p
+              class="grounding"
+            >
+              <span
+                class="tu-base tu-badge"
+                data-status="warning"
+                data-tone="status"
+              >
+                <span
+                  aria-hidden="true"
+                  class="tu-badge__dot"
+                />
+                Summarized from the comments
+              </span>
+            </p>
+            <p
+              class="summary"
+            >
+              The thread collects approaches from teams shipping LLM features, from golden-set regression tests to sampling live traffic for human review. Most replies say they run both and gate releases on the golden set.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  llm-evaluation
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  testing
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  ask-hn
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://news.ycombinator.com/item?id=41000007"
+            >
+              203 comments and 145 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article
+          class="tu-base tu-card story story--c"
+          data-cat="mint"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--mint);"
+            >
+              Go and systems
+            </span>
+          </div>
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h3
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.io/talks/arenas"
+              >
+                A talk writeup explains how a bump allocator cut a compiler's build time by 18%
+              </a>
+            </h3>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              Arenas all the way down
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="inline-score"
+            >
+              <strong>
+                4
+                 / 10.
+              </strong>
+               
+              <em>
+                Go and systems, though the compiler itself is outside what you follow.
+              </em>
+            </p>
+            <p
+              class="summary"
+            >
+              The writeup covers replacing per-node heap allocations in a compiler's syntax tree with an arena, and the lifetime changes that required. Build time dropped by 18% on the project's own test suite.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  memory-allocation
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  compilers
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  performance
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.io/talks/arenas"
+            >
+              Read the post
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000008"
+            >
+              0 comments and 1 point on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+    </ol>
+    <footer
+      class="edition-footer"
+    >
+      <p
+        class="tu-base tu-label"
+      >
+        The closer a story matches what you follow, the bigger it's set. Stories scoring under 4 were left out.
+      </p>
+    </footer>
+  </main>
+</div>
+`;
+
+exports[`the fixture edition in the light theme > renders the whole page 1`] = `
+<div>
+  <header
+    class="tu-base tu-topbar"
+  >
+    <a
+      class="tu-topbar__back"
+      href="/2026-11-28/"
+    >
+      <svg
+        aria-hidden="true"
+        fill="none"
+        focusable="false"
+        height="16"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M19 12H5m6-6-6 6 6 6"
+        />
+      </svg>
+      <span>
+        Yesterday's paper
+      </span>
+    </a>
+    <span
+      class="tu-base tu-label tu-topbar__crumb"
+    >
+      Daily Newspaper
+    </span>
+  </header>
+  <main
+    aria-busy="false"
+    class="page"
+  >
+    <section
+      aria-labelledby="_r_0_"
+      class="tu-base tu-hero edition-hero"
+    >
+      <h1
+        class="tu-hero__title"
+        id="_r_0_"
+      >
+        <span
+          class="date-line"
+        >
+          Monday,
+        </span>
+         
+        <span
+          class="date-line"
+        >
+          30 November
+        </span>
+      </h1>
+      <p
+        class="tu-hero__lead"
+      >
+        Today leans toward Go and systems and LLM internals. Eight stories from 412 posts on Hacker News and GitHub, ready at 7:00 am.
+      </p>
+      <div
+        class="tu-hero__badges"
+      >
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--lavender);"
+        >
+          LLM internals
+        </span>
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--mint);"
+        >
+          Go and systems
+        </span>
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--apricot);"
+        >
+          Databases
+        </span>
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--cyan);"
+        >
+          Developer tools
+        </span>
+        <span
+          class="tu-base tu-badge"
+          data-tone="pastel"
+          style="--badge-color: var(--blue);"
+        >
+          AI engineering
+        </span>
+      </div>
+    </section>
+    <div
+      class="tu-base tu-card source-failure"
+      data-variant="flat"
+    >
+      <div
+        class="tu-base tu-card__content"
+      >
+        <div
+          role="status"
+        >
+          <span
+            class="tu-base tu-badge"
+            data-status="warning"
+            data-tone="status"
+          >
+            <span
+              aria-hidden="true"
+              class="tu-badge__dot"
+            />
+            Source unavailable
+          </span>
+          <p>
+            Lobsters didn't respond after three attempts, so today's paper uses Hacker News and GitHub only.
+          </p>
+        </div>
+      </div>
+    </div>
+    <ol
+      class="stories"
+    >
+      <li
+        class="story-row"
+      >
+        <div
+          class="margin-note"
+        >
+          <p
+            class="score score--a"
+          >
+            <span
+              class="score-numeral"
+            >
+              10
+            </span>
+            <span
+              class="tu-base tu-label"
+            >
+               / 10
+            </span>
+          </p>
+          <p
+            class="margin-reason"
+          >
+            LLM internals, walked through one tensor at a time: where KV-cache memory goes and how paging wins it back.
+          </p>
+        </div>
+        <article
+          class="tu-base tu-card story story--a story--lead"
+          data-cat="lavender"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--lavender);"
+            >
+              LLM internals
+            </span>
+          </div>
+          <img
+            alt="Diagram of key and value tensors stacked per layer"
+            class="story-image"
+            decoding="async"
+            height="630"
+            loading="eager"
+            src="https://picsum.photos/seed/kvcache/1200/630"
+            width="1200"
+          />
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h2
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.com/blog/kv-cache-memory"
+              >
+                Engineer rebuilds a paged KV cache in 300 lines of Python and gets 2.4x throughput
+              </a>
+            </h2>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              You don't understand KV caches (yet)
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="summary"
+            >
+              The post traces how a 7B decoder allocates key and value tensors per layer and per token, and shows the cache outgrowing the weights at 32k tokens. It then replaces contiguous buffers with fixed-size pages and measures a 2.4x throughput gain on a single GPU.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  llm-inference
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  kv-cache
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  gpu-memory
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.com/blog/kv-cache-memory"
+            >
+              Read the post
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000001"
+            >
+              184 comments and 612 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li
+        class="story-row"
+      >
+        <div
+          class="margin-note"
+        >
+          <p
+            class="score score--a"
+          >
+            <span
+              class="score-numeral"
+            >
+              9
+            </span>
+            <span
+              class="tu-base tu-label"
+            >
+               / 10
+            </span>
+          </p>
+          <p
+            class="margin-reason"
+          >
+            Go and systems, with a lock-free read path measured carefully rather than claimed.
+          </p>
+        </div>
+        <article
+          class="tu-base tu-card story story--a"
+          data-cat="mint"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On GitHub, 1,240 new stars today, and on Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--mint);"
+            >
+              Go and systems
+            </span>
+          </div>
+          <img
+            alt="Preview image for Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup"
+            class="story-image"
+            decoding="async"
+            height="630"
+            loading="lazy"
+            src="https://picsum.photos/seed/gocache/1200/630"
+            width="1200"
+          />
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h2
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://github.com/example/gocache"
+              >
+                Gocache adds a lock-free sharded LRU to Go with zero allocations per lookup
+              </a>
+            </h2>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              Show HN: Gocache – a lock-free LRU for Go
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="summary"
+            >
+              Gocache is a Go library offering a sharded LRU cache whose read path takes no locks and allocates nothing. The README reports 38 million lookups per second on 16 cores and documents its eviction policy and generics-based API.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  go
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  caching
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  concurrency
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  open-source
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://github.com/example/gocache"
+            >
+              View the repository
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000002"
+            >
+              96 comments and 318 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li
+        class="story-row"
+      >
+        <div
+          class="margin-note"
+        >
+          <p
+            class="score score--b"
+          >
+            <span
+              class="score-numeral"
+            >
+              8
+            </span>
+            <span
+              class="tu-base tu-label"
+            >
+               / 10
+            </span>
+          </p>
+          <p
+            class="margin-reason"
+          >
+            LLM internals: a decoding trick that changes the cost of every generated token.
+          </p>
+        </div>
+        <article
+          class="tu-base tu-card story story--b"
+          data-cat="lavender"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--lavender);"
+            >
+              LLM internals
+            </span>
+          </div>
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h2
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.org/papers/draft-verify.pdf"
+              >
+                Researchers report 3x faster decoding by drafting tokens with a 100M-parameter model
+              </a>
+            </h2>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              Draft-and-verify decoding at scale
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="grounding"
+            >
+              <span
+                class="tu-base tu-badge"
+                data-status="warning"
+                data-tone="status"
+              >
+                <span
+                  aria-hidden="true"
+                  class="tu-badge__dot"
+                />
+                Summarized from the comments
+              </span>
+            </p>
+            <p
+              class="summary"
+            >
+              Commenters summarize a paper that pairs a small draft model with a large verifier and keeps output identical to the large model alone. Several point out that the speed-up depends on how often drafts are accepted, which the authors put at 71% on code.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  llm-inference
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  speculative-decoding
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  research
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.org/papers/draft-verify.pdf"
+            >
+              Open the original link
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000003"
+            >
+              1 comment and 241 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li
+        class="story-row"
+      >
+        <div
+          class="margin-note"
+        >
+          <p
+            class="score score--b"
+          >
+            <span
+              class="score-numeral"
+            >
+              7
+            </span>
+            <span
+              class="tu-base tu-label"
+            >
+               / 10
+            </span>
+          </p>
+          <p
+            class="margin-reason"
+          >
+            Developer tools: it cuts the edit-test loop on large Go modules.
+          </p>
+        </div>
+        <article
+          class="tu-base tu-card story story--b"
+          data-cat="cyan"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On GitHub, 1 new star today
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--cyan);"
+            >
+              Developer tools
+            </span>
+          </div>
+          <img
+            alt="Preview image for Gotestwatch reruns only the Go tests affected by each saved file"
+            class="story-image"
+            decoding="async"
+            height="630"
+            loading="lazy"
+            src="https://picsum.photos/seed/gotestwatch/1200/630"
+            width="1200"
+          />
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h2
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://github.com/example/gotestwatch"
+              >
+                Gotestwatch reruns only the Go tests affected by each saved file
+              </a>
+            </h2>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              example/gotestwatch
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="summary"
+            >
+              Gotestwatch watches a Go module and uses the package import graph to rerun only the tests that depend on a changed file. The README shows a 40-second suite dropping to under 2 seconds per save on a large monorepo.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  go
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  testing
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  developer-tools
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://github.com/example/gotestwatch"
+            >
+              View the repository
+            </a>
+          </div>
+        </article>
+      </li>
+    </ol>
+    <ol
+      class="stories-c"
+      start="5"
+    >
+      <li>
+        <article
+          class="tu-base tu-card story story--c"
+          data-cat="mint"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--mint);"
+            >
+              Go and systems
+            </span>
+          </div>
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h3
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.net/io-uring-free-lunch"
+              >
+                Two engineers benchmark io_uring against epoll and reach opposite conclusions
+              </a>
+            </h3>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              io_uring is not a free lunch
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="inline-score"
+            >
+              <strong>
+                6
+                 / 10.
+              </strong>
+               
+              <em>
+                Go and systems: two opposite answers to one benchmark question.
+              </em>
+            </p>
+            <p
+              class="summary"
+            >
+              A pair of linked posts run the same echo-server benchmark and disagree on whether io_uring pays off below 10,000 connections. The difference comes down to batching settings, which both posts document.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  linux
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  io-uring
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  networking
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  benchmarks
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.net/io-uring-free-lunch"
+            >
+              Read the post
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000006"
+            >
+              31 comments and 54 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article
+          class="tu-base tu-card story story--c"
+          data-cat="apricot"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--apricot);"
+            >
+              Databases
+            </span>
+          </div>
+          <img
+            alt="Graph of disk usage climbing over six hours"
+            class="story-image"
+            decoding="async"
+            height="630"
+            loading="lazy"
+            src="https://picsum.photos/seed/walfile/1200/630"
+            width="1200"
+          />
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h3
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.com/postmortems/wal-growth"
+              >
+                A 6-hour outage traced to a SQLite WAL file growing to 40 GB under a Go service
+              </a>
+            </h3>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              The day our database ate the disk
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="inline-score"
+            >
+              <strong>
+                6
+                 / 10.
+              </strong>
+               
+              <em>
+                Databases: a failure mode worth knowing before it bites.
+              </em>
+            </p>
+            <p
+              class="summary"
+            >
+              The postmortem explains how a long-running read transaction in a Go service blocked WAL checkpoints until the disk filled. The team now bounds transaction lifetime and alerts on WAL size.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  sqlite
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  postmortem
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  databases
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.com/postmortems/wal-growth"
+            >
+              Read the postmortem
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000004"
+            >
+              72 comments and 156 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article
+          class="tu-base tu-card story story--c"
+          data-cat="blue"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--blue);"
+            >
+              AI engineering
+            </span>
+          </div>
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h3
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://news.ycombinator.com/item?id=41000007"
+              >
+                Engineers compare how they test LLM features before shipping them
+              </a>
+            </h3>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              Ask HN: How do you evaluate LLM features in production?
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="inline-score"
+            >
+              <strong>
+                5
+                 / 10.
+              </strong>
+               
+              <em>
+                AI engineering: practitioners comparing how they test LLM features.
+              </em>
+            </p>
+            <p
+              class="grounding"
+            >
+              <span
+                class="tu-base tu-badge"
+                data-status="warning"
+                data-tone="status"
+              >
+                <span
+                  aria-hidden="true"
+                  class="tu-badge__dot"
+                />
+                Summarized from the comments
+              </span>
+            </p>
+            <p
+              class="summary"
+            >
+              The thread collects approaches from teams shipping LLM features, from golden-set regression tests to sampling live traffic for human review. Most replies say they run both and gate releases on the golden set.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  llm-evaluation
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  testing
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  ask-hn
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://news.ycombinator.com/item?id=41000007"
+            >
+              203 comments and 145 points on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article
+          class="tu-base tu-card story story--c"
+          data-cat="mint"
+          data-variant="default"
+        >
+          <div
+            class="tu-base tu-card__meta"
+          >
+            <span
+              class="tu-base tu-label"
+            >
+              On Hacker News
+            </span>
+            <span
+              class="tu-base tu-badge"
+              data-tone="pastel"
+              style="--badge-color: var(--mint);"
+            >
+              Go and systems
+            </span>
+          </div>
+          <div
+            class="tu-base tu-card__header"
+          >
+            <h3
+              class="tu-base tu-card__title story-title"
+            >
+              <a
+                href="https://example.io/talks/arenas"
+              >
+                A talk writeup explains how a bump allocator cut a compiler's build time by 18%
+              </a>
+            </h3>
+            <p
+              class="tu-base tu-card__description"
+            >
+              Posted as “
+              Arenas all the way down
+              ”
+            </p>
+          </div>
+          <div
+            class="tu-base tu-card__content"
+          >
+            <p
+              class="inline-score"
+            >
+              <strong>
+                4
+                 / 10.
+              </strong>
+               
+              <em>
+                Go and systems, though the compiler itself is outside what you follow.
+              </em>
+            </p>
+            <p
+              class="summary"
+            >
+              The writeup covers replacing per-node heap allocations in a compiler's syntax tree with an arena, and the lifetime changes that required. Build time dropped by 18% on the project's own test suite.
+            </p>
+            <ul
+              aria-label="Tags"
+              class="tags"
+            >
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  memory-allocation
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  compilers
+                </span>
+              </li>
+              <li>
+                <span
+                  class="tu-base tu-badge tag"
+                  data-status="success"
+                  data-tone="status"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="tu-badge__dot"
+                  />
+                  performance
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="tu-base tu-card__footer story-links"
+          >
+            <a
+              href="https://example.io/talks/arenas"
+            >
+              Read the post
+            </a>
+            <a
+              href="https://news.ycombinator.com/item?id=41000008"
+            >
+              0 comments and 1 point on Hacker News
+            </a>
+          </div>
+        </article>
+      </li>
+    </ol>
+    <footer
+      class="edition-footer"
+    >
+      <p
+        class="tu-base tu-label"
+      >
+        The closer a story matches what you follow, the bigger it's set. Stories scoring under 4 were left out.
+      </p>
+    </footer>
+  </main>
+</div>
+`;
