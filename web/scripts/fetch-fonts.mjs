@@ -1,4 +1,4 @@
-// Downloads Sentient from Fontshare into src/fonts/. Its licence (ITF Free
+// Downloads Sentient from Fontshare into src/assets/fonts/. Its licence (ITF Free
 // Font License) allows self-hosting but not redistributing the files, so they
 // are not committed: each install fetches its own copy. Skips the download
 // when the files are already present.
@@ -6,7 +6,7 @@ import { access, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const FONTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/fonts');
+const FONTS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/assets/fonts');
 const CSS_API = 'https://api.fontshare.com/v2/css?f[]=sentient@500,700,401&display=swap';
 const LICENSE_URL = 'https://www.fontshare.com/licenses/itf-ffl';
 

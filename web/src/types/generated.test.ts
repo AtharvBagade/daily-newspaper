@@ -8,6 +8,6 @@ it('generated types match schema/', async () => {
 	expect(files.size).toBeGreaterThan(0);
 	for (const [relative, expected] of files) {
 		const actual = readFileSync(path.join(TYPES_ROOT, relative), 'utf8');
-		expect(actual, `src/types/${relative} is out of date; run \`npm run types\``).toBe(expected);
+		expect(actual, `src/types/generated/${relative} is out of date; run \`npm run types\``).toBe(expected);
 	}
 });

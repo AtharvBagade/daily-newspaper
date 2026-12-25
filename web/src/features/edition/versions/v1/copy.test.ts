@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import edition from '../../../public/editions/2026-11-30.json';
-import type { Edition, Story } from '../../types/v1/edition';
+import edition from '../../../../../public/editions/2026-11-30.json';
+import type { Edition, Story } from '../../../../types/generated/v1/edition';
 import { discussionLinkText, editorLine, failureNotice, footer, sourceLine, sourceLinkLabel, tier } from './copy';
 
 const fixture = edition as Edition;

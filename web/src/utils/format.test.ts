@@ -10,7 +10,7 @@ import {
 	isIsoDate,
 	joinNames,
 	numberInWords,
-} from './copy';
+} from './format';
 
 describe('numbers', () => {
 	it.each([
