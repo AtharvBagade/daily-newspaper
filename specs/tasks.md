@@ -6,7 +6,7 @@ Work top to bottom. A task is done when its tests pass. Tests never call live AP
 
 The reader app comes first, built against fixture JSON, so the page can be seen and refined before any backend exists. Later tasks produce the same JSON from real sources.
 
-- [ ] 1. Build the reader app against fixture JSON
+- [x] 1. Build the reader app against fixture JSON
   - 1.1 Create the `uv` project for the pipeline, and a Vite + React + TypeScript app in `web/` that depends on `umber-react`. Add a test runner to each: pytest, and Vitest with Testing Library.
     - _Requirements: 14.5_
   - 1.2 Define the pydantic models for the edition JSON and `editions.json` as in `design.md`, including `schema_version`. The story's LLM-written part is its own model (title of at most 90 characters, summary, 3–6 tags, relevance 0–10, relevance reason, matched interest) so it can serve as the summary pass's output schema. Grounding, links, image and counts are set by code.

@@ -1,0 +1,294 @@
+{
+  "$defs": {
+    "Discussion": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https?://\\S+$",
+          "type": "string"
+        },
+        "comments": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "points": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source",
+        "url",
+        "comments",
+        "points"
+      ],
+      "title": "Discussion",
+      "type": "object"
+    },
+    "FailedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "attempts": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "attempts"
+      ],
+      "title": "FailedSource",
+      "type": "object"
+    },
+    "Image": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "pattern": "^https?://\\S+$",
+          "type": "string"
+        },
+        "alt": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "alt"
+      ],
+      "title": "Image",
+      "type": "object"
+    },
+    "Interest": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "color": {
+          "enum": [
+            "lavender",
+            "mint",
+            "blue",
+            "apricot",
+            "cyan",
+            "coral",
+            "rose",
+            "acid"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "title": "Interest",
+      "type": "object"
+    },
+    "Story": {
+      "additionalProperties": false,
+      "description": "A published story: the summary pass's content plus the fields code sets.",
+      "properties": {
+        "title": {
+          "maxLength": 90,
+          "minLength": 1,
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 3,
+          "type": "array"
+        },
+        "relevance": {
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "relevance_reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "matched_interest": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rank": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "original_title": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "grounding": {
+          "enum": [
+            "article",
+            "readme",
+            "discussion_only"
+          ],
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^https?://\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "link_kind": {
+          "enum": [
+            "post",
+            "paper",
+            "postmortem",
+            "repository",
+            "discussion"
+          ],
+          "type": "string"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Image"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stars_gained": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "discussions": {
+          "items": {
+            "$ref": "#/$defs/Discussion"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "tags",
+        "relevance",
+        "relevance_reason",
+        "matched_interest",
+        "rank",
+        "original_title",
+        "grounding",
+        "url",
+        "link_kind",
+        "image",
+        "stars_gained",
+        "discussions"
+      ],
+      "title": "Story",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One day's paper, written to `editions/<YYYY-MM-DD>.json`.",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "date": {
+      "format": "date",
+      "type": "string"
+    },
+    "ready_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "candidate_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "failed_sources": {
+      "items": {
+        "$ref": "#/$defs/FailedSource"
+      },
+      "type": "array"
+    },
+    "interests": {
+      "items": {
+        "$ref": "#/$defs/Interest"
+      },
+      "type": "array"
+    },
+    "lean": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 2,
+      "type": "array"
+    },
+    "min_relevance": {
+      "maximum": 10,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "stories": {
+      "items": {
+        "$ref": "#/$defs/Story"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "date",
+    "ready_at",
+    "generated_at",
+    "candidate_count",
+    "sources",
+    "failed_sources",
+    "interests",
+    "lean",
+    "min_relevance",
+    "stories"
+  ],
+  "title": "Edition",
+  "type": "object"
+}

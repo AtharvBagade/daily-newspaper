@@ -1,0 +1,15 @@
+.notice-title {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.notice-body {
+	margin: 12px 0 0;
+	color: var(--ink-2);
+	font-size: 16px;
+	line-height: 1.55;
+}

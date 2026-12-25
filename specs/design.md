@@ -75,6 +75,7 @@ Every file is written atomically: write to a temporary file in the same folder, 
 ```json
 {
   "schema_version": 1,
+  "ready_time": "07:00",
   "editions": [
     { "date": "2026-11-30", "story_count": 7 },
     { "date": "2026-11-28", "story_count": 5 }
@@ -82,7 +83,7 @@ Every file is written atomically: write to a temporary file in the same folder, 
 }
 ```
 
-The first entry is the latest edition. The entry after an edition is its "Yesterday's paper" link, so a missing day (a failed run) is skipped rather than linked to.
+`ready_time` is the configured ready time as `HH:MM`, so the app can say when the first edition will arrive before any exists. The first entry is the latest edition. The entry after an edition is its "Yesterday's paper" link, so a missing day (a failed run) is skipped rather than linked to.
 
 ### Schema versioning
 
@@ -184,7 +185,7 @@ umber sets no font; components inherit the app's.
 
 | Family | Use | Weights | Source |
 | --- | --- | --- | --- |
-| Sentient | Date, headlines, score numerals, margin notes | 500, 700, italic 400 | Self-hosted WOFF2 from Fontshare (ITF Free Font License permits self-hosting) |
+| Sentient | Date, headlines, score numerals, margin notes | 500, 700, italic 400 | Self-hosted WOFF2 from Fontshare. The ITF Free Font License permits self-hosting but not redistribution, so the files are not committed: `npm run fonts` (run automatically before `dev` and `build`) downloads each install's own copy |
 | IBM Plex Sans | Everything else | 400, 500, 600 | Self-hosted, or Google Fonts |
 
 Fallbacks: `Sentient, Georgia, serif` and `'IBM Plex Sans', system-ui, sans-serif`. All faces use `font-display: swap`.

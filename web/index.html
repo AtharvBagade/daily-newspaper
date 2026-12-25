@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Daily Newspaper</title>
+		<!-- Written by the pipeline from theme.default. -->
+		<script src="/theme.js"></script>
+		<!-- Set the theme before first paint so the page never flashes the wrong one. -->
+		<script>
+			(function () {
+				var root = document.documentElement;
+				var theme = window.NEWSPAPER_THEME;
+				if (theme === 'light' || theme === 'dark') {
+					root.classList.toggle('dark', theme === 'dark');
+					return;
+				}
+				var query = window.matchMedia('(prefers-color-scheme: dark)');
+				var follow = function () {
+					root.classList.toggle('dark', query.matches);
+				};
+				follow();
+				query.addEventListener('change', follow);
+			})();
+		</script>
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
+</html>

@@ -1,0 +1,50 @@
+/* IBM Plex Sans: SIL Open Font License (LICENSE-IBMPlexSans.txt).
+   Sentient: ITF Free Font License, fetched by scripts/fetch-fonts.mjs. */
+
+@font-face {
+	font-family: 'IBM Plex Sans';
+	src: url('./IBMPlexSans-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'IBM Plex Sans';
+	src: url('./IBMPlexSans-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'IBM Plex Sans';
+	src: url('./IBMPlexSans-SemiBold.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Sentient';
+	src: url('./Sentient-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Sentient';
+	src: url('./Sentient-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Sentient';
+	src: url('./Sentient-Italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
