@@ -4,7 +4,15 @@
 
 This document specifies how editions are delivered and how they look: the JSON the pipeline writes, the reader app that renders it, and the reader-facing design built on umber.
 
-The pipeline architecture (sources, storage, LLM passes) will be added to this document once it is settled.
+It also specifies the configuration file, the command-line interface and the storage layer. The rest of the pipeline (sources, LLM passes) will be added once it is settled.
+
+## Testing standard
+
+Every function is written so it can be verified by both unit tests and end-to-end tests:
+
+- **Pure core.** Logic lives in functions whose parameters are their real inputs (for example `edition_date(now, schedule)`). Unit tests call them directly with exact edge cases.
+- **Real entry points.** `load_config`, the CLI and `Storage` read `os.environ`, `datetime.now(tz)` and real files exactly as in production. End-to-end tests run them for real, changing the world around them with pytest's `monkeypatch`, `tmp_path` and real config files.
+- **No test-only parameters.** No function takes an argument that only tests override, such as an injected environment or clock.
 
 ## Edition output and reader app
 
@@ -121,6 +129,101 @@ Caddy serves `/data/site` as static files, with one rule that sends dated paths 
 
 The `Caddyfile` lives in the repo. Any other path is a normal file or a real 404.
 
+## Configuration
+
+One YAML file holds every setting (Requirement 14.1). It is read with `yaml.safe_load` into pydantic models that forbid unknown keys, so a typo fails at startup instead of being ignored.
+
+```yaml
+schedule:
+  ready_time: "07:00"        # required, HH:MM
+  timezone: Asia/Kolkata     # required, IANA name
+  lead_minutes: 20           # default 20, >= 1
+  settle_hours: 24           # default 24, >= 0
+
+ranking:
+  min_relevance: 5           # default 5, 0–10
+  max_stories: 30            # default 30, >= 1
+
+interests:                   # required, at least 1, no upper limit
+  - name: LLM internals      # required, unique ignoring case
+    description: Inference engines, KV caches, quantization. Not prompt engineering.   # optional
+    color: lavender          # optional umber pastel; may repeat
+exclusions: []               # list of strings
+
+sources:                     # map of id to source; at least one enabled
+  hacker_news:               # snake_case id, the key used in storage
+    name: Hacker News        # display name, unique
+    command: [newspaper-source-hn]   # argv that starts the source's MCP server
+    enabled: true            # default true
+    min_popularity: 50       # default 0, >= 0
+    env: []                  # names of environment variables passed to this server
+
+models:                      # both required
+  summary:
+    base_url: http://localhost:11434/v1
+    model: qwen3:14b         # required
+    api_key_env: null        # name of the env var holding the key; null for local runtimes
+    timeout_seconds: 120     # default 120
+  editor:
+    base_url: https://api.openai.com/v1
+    model: gpt-5.1
+    api_key_env: OPENAI_API_KEY
+
+retries:
+  source_attempts: 3         # total tries including the first, >= 1
+  model_attempts: 3          # total tries including the first, >= 1
+  run_retries: 2             # extra runs after a failed one, >= 0
+  run_delay_minutes: 5       # default 5
+
+theme:
+  default: system            # system | light | dark
+```
+
+- **Secrets** come only from the environment (Requirement 14.2). A model names the variable holding its key in `api_key_env`; there is no field for the key itself. If `api_key_env` is set and that variable is empty or unset, the service refuses to start. The key is read when the model client is built and is never stored on the config or printed. Variables in a source's `env` are not checked at startup, because each server decides what it needs.
+- **Sources** are launched from their `command` (Requirement 16.1), so adding one needs no code change. Each server receives only the environment variables named in its `env`.
+- **Interest colours** are resolved at load time: an interest without a `color` gets the least-used pastel so far (see Colour).
+- **Errors** (Requirement 14.3): every problem in the file is reported at once, one line each, with the setting's dotted path, for example `config.yaml: schedule.timezone: unknown timezone 'Asia/Kolkatta'`.
+- `config.example.yaml` at the repo root shows every setting with a comment.
+
+## Command-line interface
+
+`newspaper` has two global options:
+
+| Option | Fallbacks |
+| --- | --- |
+| `--config PATH` | `$NEWSPAPER_CONFIG`, then `config.yaml` |
+| `--data-dir PATH` | `$NEWSPAPER_DATA_DIR`, then `data/`; holds `newspaper.db` and `site/`. The Docker image sets `/data` |
+
+Commands:
+
+- `newspaper check-config` validates the configuration and prints it with defaults and assigned colours filled in, never secrets.
+- `newspaper run [--date YYYY-MM-DD] [--reuse]` generates the edition for one date (Requirements 1.6, 1.7).
+  - `--date` defaults to `edition_date(now, schedule)`: the date of the next ready time in the configured timezone.
+  - A run started by an operator is **fresh**: it first clears that date's stored items, summaries and publication marks. `--reuse` keeps completed work instead. Automatic retries from the scheduler always reuse it (Requirement 17.5).
+  - The existing `editions/<date>.json` is replaced only when the new run publishes, so a failed re-run leaves the old edition in place.
+
+Exit codes: 0 success, 1 run failed, 2 invalid configuration or arguments.
+
+## Storage
+
+SQLite at `<data dir>/newspaper.db`, using the standard library's `sqlite3` with plain SQL. Opening the database turns on foreign keys and WAL mode, and checks `PRAGMA user_version`: 0 means a new file, so the tables are created and the version set to 1; 1 carries on; anything higher refuses to start, because the file was written by a newer version.
+
+A **story is one row per canonical link across all dates**, not per edition. If a post scores below the cut on 30 November and the same link takes off on Lobsters on 1 December, both days see the same story. This makes the no-repeats rule (Requirement 11.1) a single check on `published_in`. Each day writes its own summary from that day's discussions, so summaries are stored per story per date.
+
+| Table | Key | Holds |
+| --- | --- | --- |
+| `stories` | `key` unique: the canonical URL, or `<source id>:<item id>` for an item with no link | `url`, `published_in` (an edition date or null) |
+| `items` | `(source_id, source_item_id)` unique | `date` (the edition whose window first fetched it), `story_id`, title, links, points, comments, `created_at`, `fetched_at` |
+| `summaries` | `(story_id, date)` | the summary pass's output as JSON, and `grounding` |
+| `editions` | `date` | `status` (`running`, `published` or `failed`), `attempt`, start, finish and publish times, and JSON notes: sources fetched, sources failed, stories skipped |
+
+- Items are always written by upsert: a new fetch refreshes title, points, comments and `fetched_at`, and keeps `date`, `created_at` and `story_id`.
+- An `editions` row describes the latest run for that date, not whether an edition file exists.
+- Fetched sources are recorded in the notes rather than inferred from stored items, so a retry doesn't re-fetch a source that legitimately returned nothing.
+- Clearing a date for a fresh run deletes that date's summaries, publication marks and items, then any story left with no items that was never published. Stories published on earlier dates are never touched.
+- When checking for repeats, stories published in the edition being re-run don't count as earlier.
+- Timestamps are UTC ISO 8601; edition dates are `YYYY-MM-DD`.
+
 ## UI design
 
 Reference mock-ups: [Design canvas](https://claude.ai/artifact/2A2Z8p5wpzmWfBueyS1BS9), boards **Edition page, umber** (light) and **Edition page, umber, dark**.
@@ -177,7 +280,7 @@ Contrast against the surface the text sits on (WCAG 2.1):
 | `--espresso` on `--paper` | 10.6:1 | 11.5:1 | 3:1 (large) |
 | `--on-cat` on pastels used | 9.5:1 or more | 6.1:1 or more | 4.5:1 |
 
-Interest colours: each entry in `interests` may set `color` to one of umber's pastels (`lavender`, `mint`, `blue`, `apricot`, `cyan`, `coral`, `rose`, `acid`). Entries without one are assigned the next unused pastel in that order.
+Interest colours: each entry in `interests` may set `color` to one of umber's pastels (`lavender`, `mint`, `blue`, `apricot`, `cyan`, `coral`, `rose`, `acid`). Entries without one are assigned the least-used pastel so far, ties broken by that order, so colours repeat only once all eight are in use. There is no limit on the number of interests, and two interests may share a pastel.
 
 ### Typography
 

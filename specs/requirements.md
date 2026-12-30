@@ -15,8 +15,13 @@ Out of scope for v1: Reddit (its public API and RSS are closed to new developers
 - **Item**: one post on one source, such as a single Hacker News thread.
 - **Story**: one entry in an edition. A story groups every item that links to the same thing.
 - **Discussion**: the comment thread for an item on its source.
+- **Ready time**: the time of day, in the configured timezone, by which each edition must be published.
+- **Lead time**: how long before the ready time a run starts.
+- **Run**: one attempt to generate the edition for a date. A run started by an operator starts fresh unless told to reuse earlier work; an automatic retry of a failed run always reuses it.
 - **Settle window**: how old an item must be before it is eligible, so that its score and discussion have matured.
-- **Interest profile**: the reader's list of interests (each with a weight) and exclusions.
+- **Interest profile**: the reader's list of interests and exclusions.
+- **Interest**: a topic the reader follows, given by a name and optionally a short description of what it covers, which sharpens how stories are matched to it.
+- **Exclusion**: a topic the reader never wants to see; a story that matches one scores 0.
 - **Relevance**: a 0–10 score for how well a story matches the interest profile.
 
 ## Requirements

@@ -8,3 +8,5 @@ web/dist/
 # install downloads its own copy (web/scripts/fetch-fonts.mjs).
 web/src/assets/fonts/Sentient-*
 web/src/assets/fonts/LICENSE-Sentient.txt
+/config.yaml
+/data/
