@@ -1,0 +1,63 @@
+# Copy this file to config.yaml and edit it. Every setting is shown here;
+# those marked "default" may be left out.
+
+schedule:
+  ready_time: "07:00"        # required: when the edition should be ready, "HH:MM" in quotes
+  timezone: Asia/Kolkata     # required: IANA timezone name
+  lead_minutes: 20           # default 20, >= 1: how long before ready_time the run starts
+  settle_hours: 24           # default 24, >= 0: how long a post settles before it is considered
+
+ranking:
+  min_relevance: 5           # default 5, 0-10: stories scoring below this are left out
+  max_stories: 30            # default 30, >= 1: the most stories in one edition
+
+interests:                   # required, at least one, no upper limit
+  - name: LLM internals      # required, unique ignoring case
+    description: Inference engines, KV caches, quantization. Not prompt engineering.   # optional
+    color: lavender          # optional umber pastel: lavender, mint, blue, apricot, cyan, coral, rose, acid
+  - name: Go and systems
+    description: Runtimes, schedulers, garbage collectors, kernels.
+    # no color: gets the least-used pastel
+  - name: Databases
+    color: lavender          # pastels may repeat
+  - name: Developer tools    # name only: no description, colour assigned
+
+exclusions: []               # default []: topics to leave out, as plain strings
+
+sources:                     # map of id to source; at least one enabled
+  hacker_news:               # snake_case id, the key used in storage
+    name: Hacker News        # required: display name, unique
+    command: [newspaper-source-hn]   # required: argv that starts the source's MCP server
+    enabled: true            # default true
+    min_popularity: 50       # default 0, >= 0: minimum points for an item to count
+    env: []                  # default []: names of environment variables passed to this server
+  github:
+    name: GitHub
+    command: [newspaper-source-github]
+    min_popularity: 100
+    env: [GITHUB_TOKEN]      # only this server receives GITHUB_TOKEN; it is not checked at startup
+  lobsters:
+    name: Lobsters
+    command: [newspaper-source-lobsters]
+    min_popularity: 10
+
+models:                      # both required
+  summary:                   # writes each story's summary; a local model here
+    base_url: http://localhost:11434/v1   # required: OpenAI-compatible endpoint (Ollama shown)
+    model: qwen3:14b         # required
+    api_key_env: null        # default null: name of the env var holding the key; null for local runtimes
+    timeout_seconds: 120     # default 120, > 0
+  editor:                    # ranks and edits the day's stories; a hosted model here
+    base_url: https://api.openai.com/v1
+    model: gpt-5.1
+    api_key_env: OPENAI_API_KEY   # must be set and non-empty, or the newspaper refuses to start
+    timeout_seconds: 120
+
+retries:
+  source_attempts: 3         # default 3, >= 1: total tries per source, including the first
+  model_attempts: 3          # default 3, >= 1: total tries per model call, including the first
+  run_retries: 2             # default 2, >= 0: extra runs after a failed one
+  run_delay_minutes: 5       # default 5, >= 0: wait between runs
+
+theme:
+  default: system            # default system: system | light | dark

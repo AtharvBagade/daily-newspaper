@@ -2,7 +2,7 @@
 
 > Language: Python 3.12 with `uv`. The plan assumes each source is an MCP server that the orchestrator calls from code, SQLite storage, and two LLM passes (per-story summary, then an editor). Revise it when the architecture section of `design.md` is settled.
 
-Work top to bottom. A task is done when its tests pass. Tests never call live APIs or live models; use recorded responses and stubbed model output.
+Work top to bottom. A task is done when its tests pass. Tests never call live APIs or live models; use recorded responses and stubbed model output. Every function must be verifiable by both unit and end-to-end tests, with no parameters that only tests override (see Testing standard in `design.md`).
 
 The reader app comes first, built against fixture JSON, so the page can be seen and refined before any backend exists. Later tasks produce the same JSON from real sources.
 
@@ -26,19 +26,20 @@ The reader app comes first, built against fixture JSON, so the page can be seen 
   - 1.9 Serve the fixtures in development (`npm run dev` with the fixture files in `public/`), and write component tests that render the fixture edition in both themes.
 
 - [ ] 2. Implement configuration loading and the CLI
-  - Define the configuration model: ready time and timezone, lead time, settle window, per-source enable flag and minimum popularity, minimum relevance, maximum stories, interest profile (each interest with an optional umber pastel `color`), exclusions, the two model settings, retry settings (attempts for source and model calls, run retry attempts and delay), and the default theme (`system`, `light` or `dark`, default `system`).
-  - Read secrets only from environment variables.
-  - Fail at startup with a message naming the invalid setting.
-  - Add `config.example.yaml`.
-  - Add a CLI entry point `newspaper run --date YYYY-MM-DD` that runs the pipeline for one date and replaces any existing edition for that date.
-  - Write tests for a valid config, a missing required field and an invalid value.
+  - Define the configuration model as in Configuration in `design.md`: schedule (ready time, timezone, lead time, settle window), ranking (minimum relevance, maximum stories), interests (name, optional description, optional umber pastel `color`), exclusions, sources (display name, `command`, enable flag, minimum popularity, `env`), the two models (`base_url`, `model`, `api_key_env`, timeout), retries (source and model attempts, run retries and delay), and the default theme.
+  - Resolve interest colours at load time. Read secrets only from environment variables; refuse to start when a model's `api_key_env` is set but the variable is missing.
+  - Fail at startup reporting every invalid setting, each by its dotted path.
+  - Add `config.example.yaml`, and add `config.yaml` and `data/` to `.gitignore`.
+  - Add the `newspaper` CLI as in Command-line interface in `design.md`: `--config` and `--data-dir`, `check-config`, and `run [--date] [--reuse]`, fresh by default. `--date` defaults to `edition_date(now, schedule)`. The pipeline is a stub until tasks 6–11.
+  - Write unit tests for valid configs, missing required fields, invalid values, colour assignment and `edition_date`, and end-to-end tests that run the real `newspaper` command against config files in a temporary directory.
   - _Requirements: 1.2, 1.6, 1.7, 2.3, 3.4, 3.5, 10.5, 10.6, 14.1, 14.2, 14.3, 15.2, 17.1, 17.2, 17.4, 18.1_
 
 - [ ] 3. Create the storage layer
-  - Create the `stories`, `items` and `editions` tables on startup if missing.
-  - Add functions to insert items idempotently, attach items to stories, mark stories as published in an edition, and record edition status and notes.
-  - Add a lookup for items and story summaries already completed for a date, so a retried run can skip them.
-  - Write tests showing that re-running the same date does not duplicate rows.
+  - Create the `stories`, `items`, `summaries` and `editions` tables from Storage in `design.md` on startup if missing, stamping `PRAGMA user_version = 1` and refusing a newer version.
+  - Add functions to upsert items, attach items to stories, save summaries, mark stories as published in an edition, and record edition status and notes.
+  - Add `reset_date` to clear a date's work for a fresh run.
+  - Add lookups for the sources fetched, the items and the story summaries already completed for a date, so a retried run can skip them, and for stories published in earlier editions.
+  - Write tests showing that re-running the same date does not duplicate rows, that clearing a date touches only that date, and that foreign keys are enforced.
   - _Requirements: 1.7, 4.1, 11.1, 17.5_
 
 - [ ] 4. Define the source contract
